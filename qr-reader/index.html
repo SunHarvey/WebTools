@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/images/favicon-32x32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="/images/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="theme-color" content="#faf9f6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#131720" media="(prefers-color-scheme: dark)">
+  <title>QR Code Reader from Image or Screenshot | UtilCover</title>
+  <meta name="description" content="Read a QR code from a PNG, JPEG, WebP or pasted screenshot, directly in your browser. Copy the decoded text while the image stays on your device.">
+  <link rel="canonical" href="https://www.utilcover.com/qr-reader/">
+  <link rel="alternate" hreflang="en" href="https://www.utilcover.com/qr-reader/">
+  <link rel="alternate" hreflang="zh-CN" href="https://www.utilcover.com/zh/qr-reader/">
+  <link rel="alternate" hreflang="x-default" href="https://www.utilcover.com/qr-reader/">
+  <link rel="stylesheet" href="/shared/tools.css">
+  <link rel="stylesheet" href="/shared/workbench.css">
+  <link rel="stylesheet" href="/qr-reader/reader.css">
+  <script src="/shared/locale-redirect.js"></script>
+  <meta property="og:title" content="QR Code Reader from Image or Screenshot | UtilCover">
+  <meta property="og:description" content="Read a QR code from a PNG, JPEG, WebP or pasted screenshot, directly in your browser. Copy the decoded text while the image stays on your device.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.utilcover.com/qr-reader/">
+  <meta property="og:image" content="https://www.utilcover.com/images/og-image.jpg">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://www.utilcover.com/qr-reader/#application",
+      "name": "QR Code Reader",
+      "url": "https://www.utilcover.com/qr-reader/",
+      "description": "Read a QR code from a PNG, JPEG, WebP or pasted screenshot, directly in your browser. Copy the decoded text while the image stays on your device.",
+      "inLanguage": "en",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript and a modern web browser",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.utilcover.com/qr-reader/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Tools",
+          "item": "https://www.utilcover.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "QR Code Reader",
+          "item": "https://www.utilcover.com/qr-reader/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body class="tool-directory-page">
+<header class="site-header"><nav class="nav-shell" aria-label="Primary navigation"><div class="brand-cluster"><a class="brand" href="/"><img src="/images/logo.svg" alt="UtilCover" width="178" height="44"></a><span class="nav-trust">Processed locally — never uploaded</span></div><div class="platform-nav nav-links"><a href="/#popular-tools">Popular tools</a><a href="/#categories">Directory</a><a href="/privacy/">Privacy</a><a href="/about/">About</a><button class="search-trigger" type="button" aria-label="Search tools"><svg class="uc-icon" aria-hidden="true" focusable="false"><use href="/shared/icons.svg#search"></use></svg><kbd data-search-shortcut>Ctrl K</kbd></button><a class="language-link" href="/zh/qr-reader/">中文</a></div></nav></header>
+<main class="page-shell">
+  <section class="hero"><a class="directory-back" href="/#categories">All tools</a><h1>QR Code Reader</h1><p>Read a QR code from an image and copy its contents privately.</p></section>
+  <section class="tool-card reader-workspace" aria-label="QR Code Reader">
+    <div class="reader-drop" id="reader-drop">
+      <svg class="uc-icon" aria-hidden="true" focusable="false"><use href="/shared/icons.svg#qr"></use></svg>
+      <input type="file" id="reader-file" accept="image/png,image/jpeg,image/webp" aria-label="Choose image" hidden>
+      <button type="button" id="reader-choose">Choose image</button>
+      <p>Drop an image here or paste a screenshot.</p>
+      <small>PNG, JPEG or WebP · 16 MiB · 12 megapixels</small>
+      <p id="reader-source" hidden></p>
+    </div>
+    <div class="field">
+      <label for="reader-result">Decoded text</label>
+      <textarea id="reader-result" dir="auto" rows="5" readonly spellcheck="false" placeholder="The contents of the QR code will appear here."></textarea>
+      <div class="actions"><button type="button" id="reader-copy" disabled>Copy text</button><button type="button" id="reader-clear" class="secondary" disabled>Clear</button></div>
+      <p id="reader-status" class="status" role="status" data-state="ready">Waiting for an image.</p>
+    </div>
+  </section>
+  <section class="tool-guide" aria-labelledby="reader-guide-title">
+    <header class="guide-intro"><h2 id="reader-guide-title">Reading a QR code from a screenshot</h2><p>Scan a screenshot, saved QR image or photograph of a printed code. The reader displays the text embedded in the QR code, including URLs, messages and Wi-Fi details. You decide what to do with the result.</p></header>
+    <section class="guide-section how-to"><h2>How to read a QR image</h2><ol class="steps"><li>Choose a local image or drag it into the image area. If you just took a screenshot, paste it onto this page with your device’s paste command.</li><li>Check the decoded text. URLs, contact records and Wi-Fi configuration strings appear in their original text form.</li><li>Use Copy text to take the result to another app. Clear removes the selected file name and result from this page.</li></ol></section>
+    <section class="guide-section examples"><h2>Common uses</h2><div class="example-grid"><article><h3>Inspect a QR link</h3><p>Read the full address printed on a menu or poster before visiting it. The reader displays the address as text and never opens the destination automatically.</p></article><article><h3>Check your own code</h3><p>Read back a PNG exported from the QR generator to verify a reference number, message or Wi-Fi network name before sharing it.</p></article></div></section>
+    <section class="guide-section limitations"><h2>Image formats and scanning limits</h2><ul><li>Choose one PNG, JPEG or WebP image per scan, up to 16 MiB and 12 megapixels.</li><li>The reader returns one QR code per image. When several appear together, crop the image around the one you need.</li><li>Ordinary square QR codes are supported. Barcodes, Data Matrix and other symbol types need a different reader.</li></ul></section>
+    <section class="guide-section faq-section"><h2>Frequently asked questions</h2><div class="faq-list"><details><summary>Why does my screenshot give no result?</summary><p>Crop away surrounding content, keep the entire code and a small border on every side, and try the original image if possible. Glare, blur, distortion and tiny modules can all hide the pattern.</p></details><details><summary>Can I read a code without camera access?</summary><p>Yes. Choose a saved image or paste a screenshot. The reader uses local files and has no need for camera permission.</p></details><details><summary>Where are my screenshots and results stored?</summary><p>They stay in this tab’s memory. The decoder runs on your device after the page loads. Copying a result writes the text to your device’s clipboard.</p></details></div></section>
+    <nav class="related-tools" data-related-tools="qr-reader" aria-labelledby="reader-related"><h2 id="reader-related">Related tools</h2><div class="related-links"><a href="/qr/"><strong>QR Generator</strong><span>Create text, URL and Wi-Fi QR codes.</span></a><a href="/image/"><strong>Image Compressor</strong><span>Resize, compress and convert images locally.</span></a></div></nav>
+  </section>
+</main>
+<footer><nav class="footer-nav" aria-label="Footer navigation"><a href="/privacy/">Privacy</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/licenses/">Licenses</a><a href="https://github.com/SunHarvey/WebTools" target="_blank" rel="noopener noreferrer">GitHub</a></nav><p>UtilCover · Private, fast, client-side utilities</p></footer>
+<script src="/image/image-tool.js"></script>
+<script src="/qr-reader/vendor/jsQR-1.4.0.js"></script>
+<script src="/qr-reader/reader.js"></script>
+<script src="/shared/tools-data.js"></script><script src="/shared/site.js"></script>
+</body>
+</html>

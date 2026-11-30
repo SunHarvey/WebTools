@@ -1,0 +1,15 @@
+.reader-workspace { display: grid; grid-template-columns: 1fr 1fr; align-items: stretch; gap: clamp(16px, 3vw, 30px); }
+.reader-drop { display: grid; align-content: center; justify-items: center; gap: 11px; min-height: 220px; min-width: 0; padding: 22px; border: 2px dashed var(--control-edge); border-radius: 12px; background: var(--wash); text-align: center; }
+.reader-drop.drag-over { background: var(--tint); border-color: var(--action); }
+.reader-drop .uc-icon { width: 34px; height: 34px; color: var(--action); }
+.reader-drop p, .reader-drop small { margin: 0; color: var(--subtle); line-height: 1.5; }
+.reader-drop p { overflow-wrap: anywhere; }
+.reader-drop small { font-size: .8rem; }
+.reader-workspace .field { display: flex; flex-direction: column; margin: 0; }
+.reader-workspace textarea { min-height: 125px; flex: 1; resize: vertical; }
+.reader-workspace .actions { margin-block: 12px 0; }
+.reader-workspace .status { min-height: 1.5em; margin-block: 8px 0; }
+@media (max-width: 700px) {
+  .reader-workspace { grid-template-columns: 1fr; }
+  .reader-drop { min-height: 180px; }
+}

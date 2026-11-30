@@ -8,7 +8,7 @@ const path = require('node:path');
 const root = path.join(__dirname, '..');
 const read = relativePath => fs.readFileSync(path.join(root, relativePath), 'utf8');
 
-const toolRoutes = ['password', 'calculator', 'json', 'yaml', 'text', 'text-diff', 'regex', 'cron', 'encode', 'base64', 'url-encoder', 'timestamp', 'uuid', 'hash', 'jwt', 'qr', 'unit', 'color', 'image', 'xml', 'csv', 'sql', 'pdf', 'image-to-pdf', 'pdf-split', 'pdf-page-editor'];
+const toolRoutes = ['password', 'calculator', 'json', 'yaml', 'text', 'text-diff', 'regex', 'cron', 'encode', 'base64', 'url-encoder', 'timestamp', 'uuid', 'hash', 'jwt', 'qr', 'unit', 'color', 'image', 'xml', 'csv', 'sql', 'pdf', 'image-to-pdf', 'pdf-split', 'pdf-page-editor', 'qr-reader', 'pdf-page-numbers'];
 const contentRoutes = ['privacy', 'about', 'licenses', 'contact'];
 const indexedRoutes = [...toolRoutes, ...contentRoutes];
 const canonicalPages = [
@@ -180,6 +180,9 @@ test('strict CSP scopes each canonical JSON-LD hash within Cloudflare header lim
     const block = headers.match(new RegExp(`(?:^|\\n)${escapedPattern}\\n([\\s\\S]*?)(?=\\n\\n|$)`))?.[1] || '';
     assert.match(block, /! Content-Security-Policy/, `${pattern} must replace the baseline CSP`);
     assert.match(block, new RegExp(`'${escapeRegex(hash)}'`), `${pattern} lacks its JSON-LD hash`);
+    assert.match(block, /connect-src 'none'/, pattern);
+    if (page.route.endsWith('/pdf-page-numbers/')) assert.match(block, /worker-src 'self'/, pattern);
+    if (page.route.endsWith('/qr-reader/')) assert.match(block, /worker-src 'none'/, pattern);
     actual.push(...matches(block, /'sha256-([^']+)'/g).map(match => `sha256-${match[1]}`));
   }
 

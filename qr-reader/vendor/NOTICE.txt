@@ -1,0 +1,6 @@
+jsQR 1.4.0
+Project: https://github.com/cozmo/jsQR
+Distribution: https://registry.npmjs.org/jsqr/-/jsqr-1.4.0.tgz
+The included jsQR-1.4.0.js is the unmodified package/dist/jsQR.js browser build.
+SHA-256: bc40c8a15196236b2314db0856f72ca0b49980cd5413b8c852a7349f5fee0859
+License: Apache License 2.0. See LICENSE.txt for the full license.

@@ -7,6 +7,7 @@ const { routes, sourceFile } = require('./generate-sitemap.cjs');
 
 const root = path.join(__dirname, '..');
 const origin = 'https://www.utilcover.com';
+const workerRoutes = new Set(['/regex/', '/pdf/', '/image-to-pdf/', '/pdf-split/', '/pdf-page-editor/', '/pdf-page-numbers/']);
 const aliases = ['404.html', 'zh/404.html', 'index-zh.html', 'password/index-zh.html', 'tools/index.html', 'zh/tools/index.html'];
 const blockPattern = /\n?\s*<!-- JSON-LD -->\s*<script\s+type="application\/ld\+json">[\s\S]*?<\/script>\s*/gi;
 const plainBlockPattern = /\n?\s*<script\s+type="application\/ld\+json">[\s\S]*?<\/script>\s*/gi;
@@ -97,7 +98,7 @@ function renderHeaders(routeSources) {
     return [
       headerPattern(route),
       '  ! Content-Security-Policy',
-      `  Content-Security-Policy: ${csp(hash, route === '/regex/' || route === '/zh/regex/' || route === '/pdf/' || route === '/zh/pdf/' || route === '/image-to-pdf/' || route === '/zh/image-to-pdf/' || route === '/pdf-split/' || route === '/zh/pdf-split/' || route === '/pdf-page-editor/' || route === '/zh/pdf-page-editor/')}`
+      `  Content-Security-Policy: ${csp(hash, workerRoutes.has(route.replace(/^\/zh\//, '/')))}`
     ].join('\n');
   }).join('\n\n');
   const previewHeaders = [

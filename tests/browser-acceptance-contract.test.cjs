@@ -32,6 +32,8 @@ test('browser acceptance covers every required EN and ZH mobile route', () => {
     '/image-to-pdf/', '/zh/image-to-pdf/',
     '/pdf-split/', '/zh/pdf-split/',
     '/pdf-page-editor/', '/zh/pdf-page-editor/',
+    '/qr-reader/', '/zh/qr-reader/',
+    '/pdf-page-numbers/', '/zh/pdf-page-numbers/',
   ]);
 });
 

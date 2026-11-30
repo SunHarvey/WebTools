@@ -19,6 +19,8 @@ test('tool search uses centralized localized names, descriptions and keywords', 
   assert.equal(site.searchTools('json', 'en', TOOLS)[0].id, 'json');
   assert.equal(site.searchTools('图片', 'zh', TOOLS)[0].id, 'image');
   assert.ok(site.searchTools('secure random', 'en', TOOLS).some(tool => tool.id === 'password'));
+  assert.ok(site.searchTools('扫码', 'zh', TOOLS).some(tool => tool.id === 'qr-reader'));
+  assert.ok(site.searchTools('page numbering', 'en', TOOLS).some(tool => tool.id === 'pdf-page-numbers'));
   assert.deepEqual(site.searchTools('', 'en', TOOLS), TOOLS);
 });
 
@@ -33,8 +35,10 @@ test('favorites toggle and recent tools persist locally with safe bounds', () =>
 
 test('sensitive tools can opt out of automatic recent-tool storage', () => {
   const { findTool } = require('../shared/tools-data.js');
-  assert.equal(findTool('jwt').recordRecent, false);
-  assert.equal(site.shouldRecordRecent(findTool('jwt')), false);
+  for (const id of ['jwt', 'qr-reader', 'pdf-page-numbers']) {
+    assert.equal(findTool(id).recordRecent, false);
+    assert.equal(site.shouldRecordRecent(findTool(id)), false);
+  }
   assert.equal(site.shouldRecordRecent(findTool('json')), true);
 });
 

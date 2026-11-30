@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/images/favicon-32x32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="/images/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="theme-color" content="#faf9f6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#131720" media="(prefers-color-scheme: dark)">
+  <title>二维码识别器 · 从图片或截图读取二维码 | UtilCover</title>
+  <meta name="description" content="在浏览器本地识别 PNG、JPEG、WebP 图片或粘贴的截图，查看并复制二维码内的文字、网址或 Wi-Fi 信息。">
+  <link rel="canonical" href="https://www.utilcover.com/zh/qr-reader/">
+  <link rel="alternate" hreflang="en" href="https://www.utilcover.com/qr-reader/">
+  <link rel="alternate" hreflang="zh-CN" href="https://www.utilcover.com/zh/qr-reader/">
+  <link rel="alternate" hreflang="x-default" href="https://www.utilcover.com/qr-reader/">
+  <link rel="stylesheet" href="/shared/tools.css">
+  <link rel="stylesheet" href="/shared/workbench.css">
+  <link rel="stylesheet" href="/qr-reader/reader.css">
+  <meta property="og:title" content="二维码识别器 · 从图片或截图读取二维码 | UtilCover">
+  <meta property="og:description" content="在浏览器本地识别 PNG、JPEG、WebP 图片或粘贴的截图，查看并复制二维码内的文字、网址或 Wi-Fi 信息。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.utilcover.com/zh/qr-reader/">
+  <meta property="og:image" content="https://www.utilcover.com/images/og-image.jpg">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://www.utilcover.com/zh/qr-reader/#application",
+      "name": "二维码识别器",
+      "url": "https://www.utilcover.com/zh/qr-reader/",
+      "description": "在浏览器本地识别 PNG、JPEG、WebP 图片或粘贴的截图，查看并复制二维码内的文字、网址或 Wi-Fi 信息。",
+      "inLanguage": "zh-CN",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript and a modern web browser",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.utilcover.com/zh/qr-reader/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "工具",
+          "item": "https://www.utilcover.com/zh/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "二维码识别器",
+          "item": "https://www.utilcover.com/zh/qr-reader/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body class="tool-directory-page">
+<header class="site-header"><nav class="nav-shell" aria-label="主导航"><div class="brand-cluster"><a class="brand" href="/zh/"><img src="/images/logo.svg" alt="UtilCover" width="178" height="44"></a><span class="nav-trust">仅在本地处理，不会上传</span></div><div class="platform-nav nav-links"><a href="/zh/#popular-tools">常用工具</a><a href="/zh/#categories">工具目录</a><a href="/zh/privacy/">隐私</a><a href="/zh/about/">关于</a><button class="search-trigger" type="button" aria-label="搜索工具"><svg class="uc-icon" aria-hidden="true" focusable="false"><use href="/shared/icons.svg#search"></use></svg><kbd data-search-shortcut>Ctrl K</kbd></button><a class="language-link" href="/qr-reader/?lang=en">英文</a></div></nav></header>
+<main class="page-shell">
+  <section class="hero"><a class="directory-back" href="/zh/#categories">全部工具</a><h1>二维码识别器</h1><p>从图片或截图中识别二维码，在本地查看和复制内容。</p></section>
+  <section class="tool-card reader-workspace" aria-label="二维码识别器">
+    <div class="reader-drop" id="reader-drop">
+      <svg class="uc-icon" aria-hidden="true" focusable="false"><use href="/shared/icons.svg#qr"></use></svg>
+      <input type="file" id="reader-file" accept="image/png,image/jpeg,image/webp" aria-label="选择图片" hidden>
+      <button type="button" id="reader-choose">选择图片</button>
+      <p>将图片拖到这里，或直接粘贴截图。</p>
+      <small>PNG、JPEG 或 WebP · 16 MiB · 1200 万像素</small>
+      <p id="reader-source" hidden></p>
+    </div>
+    <div class="field">
+      <label for="reader-result">识别结果</label>
+      <textarea id="reader-result" dir="auto" rows="5" readonly spellcheck="false" placeholder="二维码中的文本将显示在这里。"></textarea>
+      <div class="actions"><button type="button" id="reader-copy" disabled>复制文本</button><button type="button" id="reader-clear" class="secondary" disabled>清除</button></div>
+      <p id="reader-status" class="status" role="status" data-state="ready">等待添加图片。</p>
+    </div>
+  </section>
+  <section class="tool-guide" aria-labelledby="reader-guide-title">
+    <header class="guide-intro"><h2 id="reader-guide-title">从截图中读取二维码</h2><p>支持保存的二维码图片、屏幕截图和拍到的纸质二维码。识别后可查看其中的原始文字，也可以检查完整网址、Wi-Fi 配置信息或联系人资料。</p></header>
+    <section class="guide-section how-to"><h2>如何识别二维码</h2><ol class="steps"><li>选择本地图片，或将文件拖入图片区域。刚截好的图可以直接使用设备的粘贴命令放进这个页面。</li><li>查看识别结果。网址会以完整文本显示，联系人或 Wi-Fi 配置也会保留二维码中原有的格式。</li><li>点击「复制文本」即可在其他应用使用结果。「清除」会移除当前文件名和识别结果。</li></ol></section>
+    <section class="guide-section examples"><h2>常见用法</h2><div class="example-grid"><article><h3>先查看二维码指向的网址</h3><p>从菜单、海报或其他图片中识别完整地址。可以先检查域名和路径，再决定是否打开，页面不会自动访问结果中的链接。</p></article><article><h3>核对自己生成的二维码</h3><p>将二维码生成器导出的 PNG 拖入这里，就能在分享前检查编号、消息、网络名称等内容是否正确。</p></article></div></section>
+    <section class="guide-section limitations"><h2>支持的图片和识别范围</h2><ul><li>每次选择一张 PNG、JPEG 或 WebP 图片，文件最大 16 MiB，分辨率最高 1200 万像素。</li><li>一次返回一个二维码的内容。若截图中有多个二维码，请先裁剪出需要识别的那一个。</li><li>支持常见的方形 QR 二维码。商品一维条码、Data Matrix 等编码格式需要对应的读取工具。</li></ul></section>
+    <section class="guide-section faq-section"><h2>常见问题</h2><div class="faq-list"><details><summary>截图中明明有二维码，为什么识别不出来？</summary><p>建议裁剪掉周围多余的内容，同时保留完整二维码和四周的留白。尽量使用原图，反光、模糊、透视变形或过小的码点都可能妨碍识别。</p></details><details><summary>需要摄像头权限吗？</summary><p>只需选择文件或粘贴截图即可识别，无需开启摄像头。手机上保存的照片也可从文件选择器打开。</p></details><details><summary>截图和结果会保存在哪里？</summary><p>图片和结果只保存在当前页面的内存中，解码过程在设备上完成。点击复制后，文本会进入设备的剪贴板。</p></details></div></section>
+    <nav class="related-tools" data-related-tools="qr-reader" aria-labelledby="reader-related"><h2 id="reader-related">相关工具</h2><div class="related-links"><a href="/zh/qr/"><strong>二维码生成器</strong><span>创建文本、网址和 Wi-Fi 二维码。</span></a><a href="/zh/image/"><strong>图片压缩器</strong><span>在本地调整、压缩和转换图片。</span></a></div></nav>
+  </section>
+</main>
+<footer><nav class="footer-nav" aria-label="页脚导航"><a href="/zh/privacy/">隐私</a><a href="/zh/about/">关于</a><a href="/zh/contact/">联系</a><a href="/zh/licenses/">开源许可</a><a href="https://github.com/SunHarvey/WebTools" target="_blank" rel="noopener noreferrer">GitHub</a></nav><p>UtilCover · 私密、快速的浏览器本地工具</p></footer>
+<script src="/image/image-tool.js"></script>
+<script src="/qr-reader/vendor/jsQR-1.4.0.js"></script>
+<script src="/qr-reader/reader.js"></script>
+<script src="/shared/tools-data.js"></script><script src="/shared/site.js"></script>
+</body>
+</html>

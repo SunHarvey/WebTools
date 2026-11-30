@@ -21,6 +21,8 @@
 | SHA哈希计算器 | [`/hash/`](hash/) | 文本/文件SHA-256、SHA-384、SHA-512与哈希比较 |
 | JWT解码器 | [`/jwt/`](jwt/) | 本地解码Header/Payload、检查时间声明，不验证签名 |
 | 二维码生成器 | [`/qr/`](qr/) | 文本、URL、Wi-Fi二维码，本地PNG导出 |
+| 二维码识别 | [`/qr-reader/`](qr-reader/) | 从本地图片或粘贴的截图读取、复制二维码内容 |
+| PDF 批量加页码 | [`/pdf-page-numbers/`](pdf-page-numbers/) | 自选起始页码、格式和位置，逐份下载 |
 | 单位换算器 | [`/unit/`](unit/) | 长度、质量、温度、面积、体积、数据大小 |
 | 颜色与对比度 | [`/color/`](color/) | HEX/RGB/HSL互转、WCAG对比度 |
 | 图片压缩与缩放 | [`/image/`](image/) | 拖放/粘贴/批量、目标KB、本地导出PNG/JPEG/WebP |

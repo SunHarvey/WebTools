@@ -162,7 +162,9 @@ test('Information pages use page schemas without WebApplication fields', () => {
 
 test('Every HTML page has centralized localized footer navigation', () => {
   const htmlFiles = fs.readdirSync(root, { recursive: true }).filter(file => file.endsWith('.html'));
-  assert.equal(htmlFiles.length, 68);
+  const { routes, sourceFile } = require('../scripts/generate-sitemap.cjs');
+  const aliases = ['404.html', 'zh/404.html', 'index-zh.html', 'password/index-zh.html', 'tools/index.html', 'zh/tools/index.html'];
+  assert.deepEqual(htmlFiles.sort(), [...routes.map(sourceFile), ...aliases].sort());
   for (const file of htmlFiles) {
     const html = read(file);
     assert.match(html, /class="footer-nav"/, file);

@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/images/favicon-32x32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="/images/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="theme-color" content="#faf9f6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#131720" media="(prefers-color-scheme: dark)">
+  <title>PDF Page Numbers — Number Multiple PDFs Locally | UtilCover</title>
+  <meta name="description" content="Add visible page numbers to multiple PDFs in your browser. Choose the starting number, placement and format, then download each numbered PDF.">
+  <link rel="canonical" href="https://www.utilcover.com/pdf-page-numbers/">
+  <link rel="alternate" hreflang="en" href="https://www.utilcover.com/pdf-page-numbers/">
+  <link rel="alternate" hreflang="zh-CN" href="https://www.utilcover.com/zh/pdf-page-numbers/">
+  <link rel="alternate" hreflang="x-default" href="https://www.utilcover.com/pdf-page-numbers/">
+  <link rel="stylesheet" href="/shared/tools.css">
+  <link rel="stylesheet" href="/pdf/pdf.css">
+  <link rel="stylesheet" href="/pdf-page-numbers/numbers.css">
+  <link rel="stylesheet" href="/shared/workbench.css">
+  <meta property="og:title" content="PDF Page Numbers — Number Multiple PDFs Locally | UtilCover">
+  <meta property="og:description" content="Add visible page numbers to multiple PDFs in your browser. Choose the starting number, placement and format, then download each numbered PDF.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.utilcover.com/pdf-page-numbers/">
+  <meta property="og:image" content="https://www.utilcover.com/images/og-image.jpg">
+  <script src="/shared/locale-redirect.js"></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://www.utilcover.com/pdf-page-numbers/#application",
+      "name": "Add PDF Page Numbers",
+      "url": "https://www.utilcover.com/pdf-page-numbers/",
+      "description": "Add visible page numbers to multiple PDFs in your browser. Choose the starting number, placement and format, then download each numbered PDF.",
+      "inLanguage": "en",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript and a modern web browser",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.utilcover.com/pdf-page-numbers/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Tools",
+          "item": "https://www.utilcover.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Add PDF Page Numbers",
+          "item": "https://www.utilcover.com/pdf-page-numbers/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body class="tool-directory-page">
+<header class="site-header"><nav class="nav-shell" aria-label="Primary navigation"><div class="brand-cluster"><a class="brand" href="/"><img src="/images/logo.svg" alt="UtilCover" width="178" height="44"></a><span class="nav-trust">Processed locally — never uploaded</span></div><div class="platform-nav nav-links"><a href="/#popular-tools">Popular tools</a><a href="/#categories">Directory</a><a href="/privacy/">Privacy</a><a href="/about/">About</a><button class="search-trigger" type="button" aria-label="Search tools"><svg class="uc-icon" aria-hidden="true" focusable="false"><use href="/shared/icons.svg#search"></use></svg><kbd data-search-shortcut>Ctrl K</kbd></button><a class="language-link" href="/zh/pdf-page-numbers/">中文</a></div></nav></header>
+<main class="page-shell">
+  <section class="hero"><a class="directory-back" href="/#categories">All tools</a><h1>Add PDF Page Numbers</h1><p>Number every page of one or more PDFs and download each finished document separately.</p></section>
+  <section class="tool-card pdf-card" aria-label="Page numbering options">
+    <p class="local-processing-note">Files are processed locally in this tab.</p>
+    <div class="pdf-workspace">
+      <div class="field pdf-picker">
+        <label for="numberFiles">PDF files</label>
+        <div class="file-picker-row"><input class="file-input-native" id="numberFiles" type="file" multiple accept="application/pdf,.pdf" aria-describedby="numberFileHelp"><label class="button-link secondary file-picker-button" for="numberFiles">Choose PDF files</label></div>
+        <small id="numberFileHelp">Choose up to 20 PDFs per batch, 25 MiB per document and 40 MiB in total.</small>
+      </div>
+      <div class="number-options">
+        <div class="field"><label for="numberStart">Starting number</label><input id="numberStart" type="number" inputmode="numeric" min="1" max="999999" step="1" value="1" required></div>
+        <div class="field"><label for="numberPosition">Position</label><select id="numberPosition"><option value="top-left">Top left</option><option value="top-center">Top center</option><option value="top-right">Top right</option><option value="bottom-left">Bottom left</option><option value="bottom-center" selected>Bottom center</option><option value="bottom-right">Bottom right</option></select></div>
+        <div class="field"><label for="numberFormat">Format</label><select id="numberFormat"><option value="number">Number only</option><option value="number-total">Number / last number</option></select></div>
+      </div>
+      <div class="pdf-actions"><button type="button" id="applyNumbers" disabled>Add page numbers</button><button type="button" id="clearNumbers" class="secondary">Clear</button></div>
+      <p role="status" id="numberStatus" class="status" data-state="ready">Choose PDFs to begin.</p>
+      <ul class="pdf-file-list" id="numberResults" aria-label="Selected files and downloads"></ul>
+    </div>
+  </section>
+  <section class="tool-guide" aria-labelledby="number-guide-heading">
+    <div class="guide-intro"><h2 id="number-guide-heading">How numbering works</h2><p>Each file starts its own sequence. For example, a three-page PDF starting at 5 will show 5 / 7, 6 / 7 and 7 / 7 when you choose the two-number format. Numbers follow the visible orientation of each page.</p></div>
+    <div class="guide-section"><h2>Files and downloads</h2><p>Choose a download beside each completed file. Its name ends in <code>-numbered.pdf</code>. Adding numbers overlays existing content and rewrites the PDF, which can invalidate digital signatures. Keep your signed original.</p><p>Each PDF can contain up to 500 pages and has a 45-second processing limit. Total downloads per batch are limited to 60 MiB. Unlock password-protected files first. Clearing the list, choosing new settings or leaving this page releases the downloads.</p></div>
+    <nav class="related-tools" data-related-tools="pdf-page-numbers" aria-label="Related tools"><h2>Related tools</h2><div class="related-links"><a href="/pdf/"><strong>PDF Merger</strong><span>Merge PDF pages in your chosen order locally; no upload or account.</span></a><a href="/pdf-page-editor/"><strong>PDF Page Editor</strong><span>Rotate or remove selected PDF pages locally; no upload.</span></a><a href="/pdf-split/"><strong>PDF Splitter &amp; Page Extractor</strong><span>Split a PDF into page-range files locally; no upload.</span></a></div></nav>
+  </section>
+</main>
+<footer><nav class="footer-nav" aria-label="Footer navigation"><a href="/privacy/">Privacy</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/licenses/">Licenses</a><a href="https://github.com/SunHarvey/WebTools" target="_blank" rel="noopener noreferrer">GitHub</a></nav><p>UtilCover · Private, fast, client-side utilities</p></footer>
+<script src="/pdf/pdf-engine.js"></script>
+<script src="/pdf-page-numbers/number-engine.js"></script>
+<script src="/pdf-page-numbers/number-tool.js"></script>
+<script src="/shared/tools-data.js"></script><script src="/shared/site.js"></script>
+</body></html>

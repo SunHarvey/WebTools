@@ -1,0 +1,14 @@
+.number-options {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  align-items: start;
+}
+.number-options .field + .field { margin: 0; }
+.number-options input, .number-options select { min-height: 44px; }
+#numberResults:empty { display: none; }
+.number-file-result { display: inline-flex; align-items: center; flex-wrap: wrap; gap: .7rem; color: var(--muted); }
+.number-file-result[data-state="error"] { color: var(--danger); }
+@media (max-width: 640px) {
+  .number-options { grid-template-columns: 1fr; }
+}

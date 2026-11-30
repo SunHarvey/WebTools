@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/images/favicon-32x32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="/images/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="theme-color" content="#faf9f6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#131720" media="(prefers-color-scheme: dark)">
+  <title>PDF 批量加页码工具 | UtilCover</title>
+  <meta name="description" content="在浏览器中为多份 PDF 添加可见页码。选择起始页码、位置和编号格式，分别下载编号后的文件。">
+  <link rel="canonical" href="https://www.utilcover.com/zh/pdf-page-numbers/">
+  <link rel="alternate" hreflang="en" href="https://www.utilcover.com/pdf-page-numbers/">
+  <link rel="alternate" hreflang="zh-CN" href="https://www.utilcover.com/zh/pdf-page-numbers/">
+  <link rel="alternate" hreflang="x-default" href="https://www.utilcover.com/pdf-page-numbers/">
+  <link rel="stylesheet" href="/shared/tools.css">
+  <link rel="stylesheet" href="/pdf/pdf.css">
+  <link rel="stylesheet" href="/pdf-page-numbers/numbers.css">
+  <link rel="stylesheet" href="/shared/workbench.css">
+  <meta property="og:title" content="PDF 批量加页码工具 | UtilCover">
+  <meta property="og:description" content="在浏览器中为多份 PDF 添加可见页码。选择起始页码、位置和编号格式，分别下载编号后的文件。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.utilcover.com/zh/pdf-page-numbers/">
+  <meta property="og:image" content="https://www.utilcover.com/images/og-image.jpg">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://www.utilcover.com/zh/pdf-page-numbers/#application",
+      "name": "PDF 批量加页码",
+      "url": "https://www.utilcover.com/zh/pdf-page-numbers/",
+      "description": "在浏览器中为多份 PDF 添加可见页码。选择起始页码、位置和编号格式，分别下载编号后的文件。",
+      "inLanguage": "zh-CN",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript and a modern web browser",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.utilcover.com/zh/pdf-page-numbers/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "工具",
+          "item": "https://www.utilcover.com/zh/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "PDF 批量加页码",
+          "item": "https://www.utilcover.com/zh/pdf-page-numbers/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body class="tool-directory-page">
+<header class="site-header"><nav class="nav-shell" aria-label="主导航"><div class="brand-cluster"><a class="brand" href="/zh/"><img src="/images/logo.svg" alt="UtilCover" width="178" height="44"></a><span class="nav-trust">仅在本地处理，不会上传</span></div><div class="platform-nav nav-links"><a href="/zh/#popular-tools">常用工具</a><a href="/zh/#categories">工具目录</a><a href="/zh/privacy/">隐私</a><a href="/zh/about/">关于</a><button class="search-trigger" type="button" aria-label="搜索工具"><svg class="uc-icon" aria-hidden="true" focusable="false"><use href="/shared/icons.svg#search"></use></svg><kbd data-search-shortcut>Ctrl K</kbd></button><a class="language-link" href="/pdf-page-numbers/">English</a></div></nav></header>
+<main class="page-shell">
+  <section class="hero"><a class="directory-back" href="/zh/#categories">全部工具</a><h1>PDF 批量加页码</h1><p>为一份或多份 PDF 的每一页添加页码，分别下载处理好的文件。</p></section>
+  <section class="tool-card pdf-card" aria-label="页码设置">
+    <p class="local-processing-note">文件仅在当前标签页内处理。</p>
+    <div class="pdf-workspace">
+      <div class="field pdf-picker">
+        <label for="numberFiles">PDF 文件</label>
+        <div class="file-picker-row"><input class="file-input-native" id="numberFiles" type="file" multiple accept="application/pdf,.pdf" aria-describedby="numberFileHelp"><label class="button-link secondary file-picker-button" for="numberFiles">选择 PDF 文件</label></div>
+        <small id="numberFileHelp">每批可选 20 份 PDF，每份最大 25 MiB，合计最大 40 MiB。</small>
+      </div>
+      <div class="number-options">
+        <div class="field"><label for="numberStart">起始页码</label><input id="numberStart" type="number" inputmode="numeric" min="1" max="999999" step="1" value="1" required></div>
+        <div class="field"><label for="numberPosition">位置</label><select id="numberPosition"><option value="top-left">左上</option><option value="top-center">顶部居中</option><option value="top-right">右上</option><option value="bottom-left">左下</option><option value="bottom-center" selected>底部居中</option><option value="bottom-right">右下</option></select></div>
+        <div class="field"><label for="numberFormat">格式</label><select id="numberFormat"><option value="number">仅页码</option><option value="number-total">页码 / 末页编号</option></select></div>
+      </div>
+      <div class="pdf-actions"><button type="button" id="applyNumbers" disabled>添加页码</button><button type="button" id="clearNumbers" class="secondary">清空</button></div>
+      <p role="status" id="numberStatus" class="status" data-state="ready">请选择要处理的 PDF 文件。</p>
+      <ul class="pdf-file-list" id="numberResults" aria-label="已选文件和下载"></ul>
+    </div>
+  </section>
+  <section class="tool-guide" aria-labelledby="number-guide-heading">
+    <div class="guide-intro"><h2 id="number-guide-heading">编号方式</h2><p>每份文件都从所选起始页码独立编号。例如，一份三页的 PDF 从 5 开始，选择“页码 / 末页编号”后，三页依次显示 5 / 7、6 / 7、7 / 7。页码会根据每一页的显示方向定位。</p></div>
+    <div class="guide-section"><h2>文件与下载</h2><p>点击各文件旁的下载按钮即可保存成品，文件名以 <code>-numbered.pdf</code> 结尾。新页码会叠加在原页面上。重写 PDF 可能使数字签名失效，请保留带签名的原件。</p><p>每份 PDF 最多 500 页，单份文件处理限时 45 秒，每批输出合计最大 60 MiB。请先解锁受密码保护的文件。清空列表、更改设置或离开页面后，当前下载链接会被释放。</p></div>
+    <nav class="related-tools" data-related-tools="pdf-page-numbers" aria-label="相关工具"><h2>相关工具</h2><div class="related-links"><a href="/zh/pdf/"><strong>PDF 合并工具</strong><span>按照所选顺序在本地合并 PDF 页面；无需上传或账户。</span></a><a href="/zh/pdf-page-editor/"><strong>PDF 页面编辑器</strong><span>在本地旋转或删除所选 PDF 页面；不会上传。</span></a><a href="/zh/pdf-split/"><strong>PDF 拆分与页面提取</strong><span>在本地按页码范围拆分 PDF；不会上传。</span></a></div></nav>
+  </section>
+</main>
+<footer><nav class="footer-nav" aria-label="页脚导航"><a href="/zh/privacy/">隐私</a><a href="/zh/about/">关于</a><a href="/zh/contact/">联系</a><a href="/zh/licenses/">开源许可</a><a href="https://github.com/SunHarvey/WebTools" target="_blank" rel="noopener noreferrer">GitHub</a></nav><p>UtilCover · 私密、快速的浏览器本地工具</p></footer>
+<script src="/pdf/pdf-engine.js"></script>
+<script src="/pdf-page-numbers/number-engine.js"></script>
+<script src="/pdf-page-numbers/number-tool.js"></script>
+<script src="/shared/tools-data.js"></script><script src="/shared/site.js"></script>
+</body></html>

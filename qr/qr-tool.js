@@ -4,6 +4,12 @@ const qrFactory = typeof module !== 'undefined' && module.exports
   ? require('./vendor/qrcode-generator-1.4.4.js')
   : globalThis.qrcode;
 
+// Byte mode defaults to the low byte of each UTF-16 code unit in this library.
+// Opt into its UTF-8 encoder so international text survives a scan.
+if (qrFactory?.stringToBytesFuncs?.['UTF-8']) {
+  qrFactory.stringToBytes = qrFactory.stringToBytesFuncs['UTF-8'];
+}
+
 const QR_MESSAGES = {
   failed: { en: 'QR generation failed', zh: '二维码生成失败' },
 };

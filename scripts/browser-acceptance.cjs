@@ -149,6 +149,8 @@ const MOBILE_ROUTES = [
   '/image-to-pdf/', '/zh/image-to-pdf/',
   '/pdf-split/', '/zh/pdf-split/',
   '/pdf-page-editor/', '/zh/pdf-page-editor/',
+  '/qr-reader/', '/zh/qr-reader/',
+  '/pdf-page-numbers/', '/zh/pdf-page-numbers/',
 ];
 const PASSWORD_RESULT_ROUTES = ['/password/', '/zh/password/'];
 const JWT_STORAGE_ROUTES = ['/jwt/', '/zh/jwt/'];
