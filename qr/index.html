@@ -8,7 +8,8 @@
   <link rel="icon" href="/images/favicon.ico" sizes="any">
   <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
-  <meta name="theme-color" content="#08111f">
+  <meta name="theme-color" content="#fafaf6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#151e19" media="(prefers-color-scheme: dark)">
   <title>QR Code Generator for URL, Text &amp; Wi-Fi | UtilCover</title>
   <meta name="description" content="Create URL, text and Wi-Fi QR codes as PNG images in your browser. Adjust size, correction and colors without uploading the content.">
   <link rel="canonical" href="https://www.utilcover.com/qr/">
@@ -17,6 +18,7 @@
   <link rel="alternate" hreflang="x-default" href="https://www.utilcover.com/qr/">
   <link rel="stylesheet" href="/shared/tools.css">
   <link rel="stylesheet" href="/qr/qr.css">
+  <link rel="stylesheet" href="/shared/workbench.css">
   <script src="/shared/locale-redirect.js"></script>
   <meta property="og:title" content="Private QR Code Generator | UtilCover">
   <meta property="og:description" content="Create text, URL and Wi-Fi QR codes locally in your browser. No data is uploaded.">
@@ -66,9 +68,9 @@
   </script>
 </head>
 <body class="tool-directory-page">
-<header class="site-header"><nav class="nav-shell" aria-label="Primary navigation"><div class="brand-cluster"><a class="brand" href="/"><img src="/images/logo.svg" alt="UtilCover" width="178" height="44"></a><span class="nav-trust">Processed locally — never uploaded</span></div><div class="platform-nav nav-links"><a href="/#popular-tools">Tools</a><a href="/#categories">Categories</a><a href="/privacy/">Privacy</a><a href="/about/">About</a><button class="search-trigger" type="button" aria-label="Search tools">⌕ <kbd>Ctrl K</kbd></button><a class="language-link" href="/zh/qr/">中文</a></div></nav></header>
+<header class="site-header"><nav class="nav-shell" aria-label="Primary navigation"><div class="brand-cluster"><a class="brand" href="/"><img src="/images/logo.svg" alt="UtilCover" width="178" height="44"></a><span class="nav-trust">Processed locally — never uploaded</span></div><div class="platform-nav nav-links"><a href="/#popular-tools">Popular tools</a><a href="/#categories">Directory</a><a href="/privacy/">Privacy</a><a href="/about/">About</a><button class="search-trigger" type="button" aria-label="Search tools"><svg class="uc-icon" aria-hidden="true" focusable="false"><use href="/shared/icons.svg#search"></use></svg><kbd data-search-shortcut>Ctrl K</kbd></button><a class="language-link" href="/zh/qr/">中文</a></div></nav></header>
 <main class="page-shell">
-  <section class="hero"><h1>QR Code Generator</h1><p>Create text, URL and Wi-Fi QR codes without sending content to a server.</p></section>
+  <section class="hero"><a class="directory-back" href="/#categories">All tools</a><h1>QR Code Generator</h1><p>Create text, URL and Wi-Fi QR codes without sending content to a server.</p></section>
   <section class="tool-card qr-layout">
     <div class="qr-controls">
       <div class="field"><label for="qrMode">Content type</label><select id="qrMode"><option value="text">Text or URL</option><option value="wifi">Wi-Fi network</option></select></div>

@@ -42,7 +42,7 @@ test('publishes a complete UtilCover icon and installable brand set on every pag
   const manifest = JSON.parse(read('site.webmanifest'));
   assert.equal(manifest.short_name, 'UtilCover');
   assert.equal(manifest.start_url, '/');
-  assert.equal(manifest.theme_color, '#08111f');
+  assert.equal(manifest.theme_color, '#fafaf6');
   assert.ok(manifest.icons.some(icon => icon.sizes === '512x512' && icon.purpose === 'maskable'));
 
   for (const file of fs.readdirSync(root, { recursive: true }).filter(name => name.endsWith('.html'))) {
@@ -50,7 +50,9 @@ test('publishes a complete UtilCover icon and installable brand set on every pag
     assert.match(html, /href="\/images\/favicon\.svg"/i, `${file} is missing the SVG favicon`);
     assert.match(html, /rel="apple-touch-icon"/i, `${file} is missing the Apple touch icon`);
     assert.match(html, /href="\/site\.webmanifest"/i, `${file} is missing the web manifest`);
-    assert.match(html, /name="theme-color" content="#08111f"/i, `${file} is missing the theme color`);
+    for (const scheme of ['light', 'dark']) {
+      assert.match(html, new RegExp(`name="theme-color" content="#[0-9a-f]{6}" media="\\(prefers-color-scheme: ${scheme}\\)"`, 'i'), `${file} lacks a ${scheme} theme color`);
+    }
   }
 });
 
@@ -60,7 +62,7 @@ test('uses the tool directory as the canonical homepage and keeps password gener
   const password = read('password/index.html');
 
   assert.match(homepage, /<body class="home-directory">/);
-  assert.match(homepage, /<h1>Private browser tools\. Nothing uploaded\.<\/h1>/);
+  assert.match(homepage, /<h1\b[^>]*>Private browser tools\.\s*<em>Nothing uploaded\.<\/em><\/h1>/);
   assert.match(homepage, /<link rel="canonical" href="https:\/\/www\.utilcover\.com\/">/);
   assert.match(homepage, /href="\/password\/"/);
   assert.doesNotMatch(homepage, /id="generateButton"/);
@@ -70,16 +72,19 @@ test('uses the tool directory as the canonical homepage and keeps password gener
   assert.match(toolsAlias, /<link rel="canonical" href="https:\/\/www\.utilcover\.com\/">/);
 });
 
-test('keeps the homepage introduction compact so tools remain above the fold', () => {
-  const css = read('shared/tools.css');
-  assert.match(css, /\.home-directory \.page-shell\s*\{[^}]*padding:\s*28px 0 72px/s);
-  assert.match(css, /\.home-directory \.hero\s*\{[^}]*margin:\s*0 auto 20px/s);
-  assert.match(css, /\.home-directory h1\s*\{[^}]*font-size:\s*clamp\(1\.75rem, 4vw, 2\.65rem\)/s);
-  assert.match(css, /\.nav-trust\s*\{/);
+test('places a searchable introduction before the tool grid in both languages', () => {
+  for (const file of ['index.html', 'zh/index.html']) {
+    const html = read(file);
+    const hero = html.indexOf('<section class="catalog-hero"');
+    const search = html.indexOf('data-open-search', hero);
+    const popular = html.indexOf('<section id="popular-tools">');
+    assert.ok(hero >= 0 && search > hero && popular > search, file);
+    assert.match(html, /class="catalog-filters"[^>]*hidden/);
+  }
 });
 
 test('uses a concise introduction and a responsive popular-tools grid', () => {
-  const css = read('shared/tools.css');
+  const css = read('shared/catalog.css');
   assert.match(css, /\.home-directory \.tool-grid\s*\{[^}]*grid-template-columns:\s*repeat\(3, minmax\(0, 1fr\)\)/s);
   for (const file of ['index.html', 'zh/index.html']) {
     assert.equal((read(file).match(/class="tool-tile"/g) || []).length, 6, `${file} does not have six popular tools`);

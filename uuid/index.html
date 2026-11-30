@@ -8,7 +8,8 @@
   <link rel="icon" href="/images/favicon.ico" sizes="any">
   <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
-  <meta name="theme-color" content="#08111f">
+  <meta name="theme-color" content="#fafaf6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#151e19" media="(prefers-color-scheme: dark)">
   <title>Secure UUID v4 &amp; v7 Generator — Up to 1000 | UtilCover</title>
   <meta name="description" content="Generate secure RFC 9562 UUID v4 and v7 identifiers in batches of 1, 10, 100 or 1000, then copy or download them.">
   <link rel="canonical" href="https://www.utilcover.com/uuid/">
@@ -16,6 +17,7 @@
   <link rel="alternate" hreflang="zh-CN" href="https://www.utilcover.com/zh/uuid/">
   <link rel="alternate" hreflang="x-default" href="https://www.utilcover.com/uuid/">
   <link rel="stylesheet" href="/shared/tools.css">
+  <link rel="stylesheet" href="/shared/workbench.css">
   <meta property="og:title" content="Secure UUID v4 &amp; v7 Generator — Up to 1000 | UtilCover">
   <meta property="og:description" content="Generate secure RFC 9562 UUID v4 and v7 identifiers in batches of 1, 10, 100 or 1000, then copy or download them.">
   <meta property="og:type" content="website">
@@ -65,9 +67,9 @@
   </script>
 </head>
 <body class="tool-directory-page">
-<header class="site-header"><nav class="nav-shell" aria-label="Primary navigation"><div class="brand-cluster"><a class="brand" href="/"><img src="/images/logo.svg" alt="UtilCover" width="178" height="44"></a><span class="nav-trust">Processed locally — never uploaded</span></div><div class="platform-nav nav-links"><a href="/#popular-tools">Tools</a><a href="/#categories">Categories</a><a href="/privacy/">Privacy</a><a href="/about/">About</a><button class="search-trigger" type="button" aria-label="Search tools">⌕ <kbd>Ctrl K</kbd></button><a class="language-link" href="/zh/uuid/">中文</a></div></nav></header>
+<header class="site-header"><nav class="nav-shell" aria-label="Primary navigation"><div class="brand-cluster"><a class="brand" href="/"><img src="/images/logo.svg" alt="UtilCover" width="178" height="44"></a><span class="nav-trust">Processed locally — never uploaded</span></div><div class="platform-nav nav-links"><a href="/#popular-tools">Popular tools</a><a href="/#categories">Directory</a><a href="/privacy/">Privacy</a><a href="/about/">About</a><button class="search-trigger" type="button" aria-label="Search tools"><svg class="uc-icon" aria-hidden="true" focusable="false"><use href="/shared/icons.svg#search"></use></svg><kbd data-search-shortcut>Ctrl K</kbd></button><a class="language-link" href="/zh/uuid/">中文</a></div></nav></header>
 <main class="page-shell">
-  <section class="hero"><h1>Secure UUID v4 &amp; v7 Generator</h1><p>Generate RFC 9562 UUID version 4 or time-ordered version 7 values with browser cryptography.</p></section>
+  <section class="hero"><a class="directory-back" href="/#categories">All tools</a><h1>Secure UUID v4 &amp; v7 Generator</h1><p>Generate RFC 9562 UUID version 4 or time-ordered version 7 values with browser cryptography.</p></section>
   <section class="tool-card"><div class="grid-2"><div class="field"><label for="uuidVersion">UUID version</label><select id="uuidVersion"><option value="v4">UUID v4</option><option value="v7">UUID v7</option></select><label for="uuidCount">Number of UUIDs</label><select id="uuidCount"><option value="1">1</option><option value="10" selected>10</option><option value="100">100</option><option value="1000">1000</option></select><div class="checkbox-row"><label><input id="uuidUppercase" type="checkbox"> Uppercase</label><label><input id="uuidHyphens" type="checkbox" checked> Hyphens</label></div><div class="actions"><button id="generateUuid">Generate UUIDs</button><button id="copyUuid" class="secondary">Copy all</button><button id="downloadUuid" class="secondary" type="button">Download TXT</button><button id="clearUuid" class="danger">Clear</button></div><div id="uuidStatus" class="status" role="status">Ready</div></div><div class="field"><label for="uuidOutput">Generated UUID values</label><textarea id="uuidOutput" class="output" readonly></textarea></div></div></section><aside class="info-card"><strong>Secure generation:</strong> Uses <code>crypto.getRandomValues()</code> and sets RFC 9562 version and variant bits.</aside>
 <section class="tool-guide" aria-labelledby="uuid-guide-title">
     <div class="guide-intro"><p>UUID v4 and v7 guide</p><h2 id="uuid-guide-title">Generate secure identifiers in a local batch</h2><p>Choose random UUID v4 or time-ordered UUID v7, then create a newline-separated batch for records, fixtures and imports. The generator uses browser cryptography, applies RFC 9562 version and variant fields, and can copy all values or download a TXT file.</p></div>

@@ -45,7 +45,13 @@ function shouldRecordRecent(tool) {
   return Boolean(tool) && tool.recordRecent !== false;
 }
 
-function toolHref(tool, language) { return `${language === 'zh' ? '/zh' : ''}/${tool.id}/`; }
+function toolHref(tool, language) {
+  const route = `${language === 'zh' ? '/zh' : ''}/${tool.id}/`;
+  if (language === 'en' && typeof location !== 'undefined' && new URLSearchParams(location.search).get('lang') === 'en') {
+    return `${route}?lang=en`;
+  }
+  return route;
+}
 
 function createRelatedLink(tool, language, doc = document) {
   const link = doc.createElement('a');
@@ -137,14 +143,41 @@ function createSearchDialog(storage = getStorage()) {
       favorite.type = 'button';
       favorite.className = 'favorite-button secondary';
       favorite.setAttribute('aria-label', `${favorites.includes(tool.id) ? (language === 'zh' ? '取消收藏' : 'Remove favorite') : (language === 'zh' ? '收藏' : 'Add favorite')} ${tool.name[language]}`);
+      favorite.dataset.favoriteId = tool.id;
+      favorite.setAttribute('aria-pressed', String(favorites.includes(tool.id)));
       favorite.textContent = favorites.includes(tool.id) ? '★' : '☆';
-      favorite.addEventListener('click', () => { toggleFavorite(storage, tool.id); render(); renderSavedTools(storage); });
+      if (!storage) favorite.hidden = true;
+      favorite.addEventListener('click', () => {
+        toggleFavorite(storage, tool.id);
+        render();
+        renderSavedTools(storage);
+        results.querySelector(`[data-favorite-id="${tool.id}"]`)?.focus();
+      });
       row.append(link, favorite);
       return row;
     });
+    if (!items.length) {
+      const empty = document.createElement('p');
+      empty.className = 'search-empty';
+      empty.setAttribute('role', 'status');
+      empty.textContent = language === 'zh' ? '没有匹配的工具，试试其他关键词。' : 'No matching tools. Try another keyword.';
+      items.push(empty);
+    }
     results.replaceChildren(...items);
   };
   input.addEventListener('input', render);
+  input.addEventListener('keydown', event => {
+    if (event.isComposing) return;
+    const first = results.querySelector('a');
+    if (event.key === 'Enter' && first) {
+      event.preventDefault();
+      first.click();
+    }
+    if (event.key === 'ArrowDown' && first) {
+      event.preventDefault();
+      first.focus();
+    }
+  });
   close.addEventListener('click', () => dialog.close());
   dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
   dialog.append(title, input, results, close);
@@ -153,44 +186,76 @@ function createSearchDialog(storage = getStorage()) {
   return { dialog, input, render };
 }
 
-function attachNavigation(search) {
+function attachNavigation() {
   const nav = document.querySelector('.nav-shell');
-  const links = nav?.querySelector('.platform-nav, .nav-links');
-  if (!nav || !links) return;
-  let toggle = nav.querySelector('.mobile-nav-toggle');
-  if (!toggle) {
-    toggle = document.createElement('button');
-    toggle.type = 'button';
-    toggle.className = 'mobile-nav-toggle secondary';
-    toggle.setAttribute('aria-expanded', 'false');
-    toggle.setAttribute('aria-controls', 'primaryNavLinks');
-    toggle.setAttribute('aria-label', pageLanguage() === 'zh' ? '打开导航菜单' : 'Open navigation menu');
-    toggle.textContent = '☰';
-    links.id = 'primaryNavLinks';
-    nav.insertBefore(toggle, links);
-    toggle.addEventListener('click', () => {
-      const open = links.classList.toggle('is-open');
-      toggle.setAttribute('aria-expanded', String(open));
+  const links = nav?.querySelector('.nav-links');
+  if (!links) return;
+  const zh = pageLanguage() === 'zh';
+  const toggle = document.createElement('button');
+  toggle.type = 'button';
+  toggle.className = 'mobile-nav-toggle secondary';
+  toggle.setAttribute('aria-controls', 'primaryNavLinks');
+  toggle.innerHTML = '<svg class="uc-icon" aria-hidden="true"><use href="/shared/icons.svg#menu"></use></svg>';
+  const setOpen = open => {
+    links.classList.toggle('is-open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', zh ? (open ? '关闭菜单' : '打开菜单') : (open ? 'Close menu' : 'Open menu'));
+  };
+  setOpen(false);
+  links.id = 'primaryNavLinks';
+  nav.insertBefore(toggle, links);
+  toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
+  links.addEventListener('click', event => {
+    if (event.target.closest('a')) setOpen(false);
+  });
+  document.addEventListener('pointerdown', event => {
+    if (!nav.contains(event.target)) setOpen(false);
+  });
+  nav.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && links.classList.contains('is-open')) {
+      setOpen(false);
+      toggle.focus();
+    }
+  });
+}
+
+function attachDirectoryFilter() {
+  const filters = document.querySelector('.catalog-filters');
+  if (!filters) return;
+  const groups = document.querySelectorAll('#categories [data-tool-category]');
+  const buttons = filters.querySelectorAll('button[data-category-filter]');
+  filters.hidden = false;
+  for (const button of buttons) {
+    button.addEventListener('click', () => {
+      const category = button.dataset.categoryFilter;
+      for (const other of buttons) other.setAttribute('aria-pressed', String(other === button));
+      for (const group of groups) group.hidden = category !== 'all' && group.dataset.toolCategory !== category;
     });
   }
-  nav.querySelectorAll('.search-trigger').forEach(button => button.addEventListener('click', () => {
-    search.render();
-    search.dialog.showModal();
-    search.input.focus();
-  }));
 }
 
 function attachSite() {
   renderRelatedTools();
   const storage = getStorage();
   const search = createSearchDialog(storage);
-  attachNavigation(search);
+  attachNavigation();
+  attachDirectoryFilter();
+  const openSearch = () => {
+    if (search.dialog.open) return;
+    search.input.value = '';
+    search.render();
+    search.dialog.showModal();
+    search.input.focus();
+  };
+  for (const button of document.querySelectorAll('.search-trigger, [data-open-search]')) {
+    button.addEventListener('click', openSearch);
+  }
+  const apple = /Mac|iPad|iPhone/.test(navigator.platform);
+  document.querySelectorAll('[data-search-shortcut]').forEach(key => { key.textContent = apple ? '⌘ K' : 'Ctrl K'; });
   document.addEventListener('keydown', event => {
     if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
       event.preventDefault();
-      search.render();
-      search.dialog.showModal();
-      search.input.focus();
+      openSearch();
     }
     if (event.key === 'Escape' && search.dialog.open) search.dialog.close();
   });
@@ -198,6 +263,9 @@ function attachSite() {
   const currentTool = match ? globalThis.UTILCOVER_TOOLS?.find(tool => tool.id === match[1]) : null;
   if (storage && shouldRecordRecent(currentTool)) recordRecent(storage, currentTool.id);
   renderSavedTools(storage);
+  window.addEventListener('pageshow', event => {
+    if (event.persisted) renderSavedTools(storage);
+  });
 }
 
 if (typeof document !== 'undefined') document.addEventListener('DOMContentLoaded', attachSite);

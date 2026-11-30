@@ -8,7 +8,8 @@
   <link rel="icon" href="/images/favicon.ico" sizes="any">
   <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
-  <meta name="theme-color" content="#08111f">
+  <meta name="theme-color" content="#fafaf6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#151e19" media="(prefers-color-scheme: dark)">
   <title>SQL Formatter &amp; Minifier for PostgreSQL, MySQL &amp; SQLite | UtilCover</title>
   <meta name="description" content="Format and compact PostgreSQL, MySQL, and SQLite SQL locally in your browser. Preserve comments and quoted values; SQL is never executed or uploaded.">
   <link rel="canonical" href="https://www.utilcover.com/sql/">
@@ -17,6 +18,7 @@
   <link rel="alternate" hreflang="x-default" href="https://www.utilcover.com/sql/">
   <link rel="stylesheet" href="/shared/tools.css">
   <link rel="stylesheet" href="/sql/sql.css">
+  <link rel="stylesheet" href="/shared/workbench.css">
   <meta property="og:title" content="SQL Formatter &amp; Minifier | UtilCover">
   <meta property="og:description" content="Format and compact SQL locally for PostgreSQL, MySQL, and SQLite. No execution, upload, or remote service.">
   <meta property="og:type" content="website">
@@ -66,9 +68,9 @@
   </script>
 </head>
 <body class="tool-directory-page">
-<header class="site-header"><nav class="nav-shell" aria-label="Primary navigation"><div class="brand-cluster"><a class="brand" href="/"><img src="/images/logo.svg" alt="UtilCover" width="178" height="44"></a><span class="nav-trust">Processed locally — never uploaded</span></div><div class="platform-nav nav-links"><a href="/#popular-tools">Tools</a><a href="/#categories">Categories</a><a href="/privacy/">Privacy</a><a href="/about/">About</a><button class="search-trigger" type="button" aria-label="Search tools">⌕ <kbd>Ctrl K</kbd></button><a class="language-link" href="/zh/sql/">中文</a></div></nav></header>
+<header class="site-header"><nav class="nav-shell" aria-label="Primary navigation"><div class="brand-cluster"><a class="brand" href="/"><img src="/images/logo.svg" alt="UtilCover" width="178" height="44"></a><span class="nav-trust">Processed locally — never uploaded</span></div><div class="platform-nav nav-links"><a href="/#popular-tools">Popular tools</a><a href="/#categories">Directory</a><a href="/privacy/">Privacy</a><a href="/about/">About</a><button class="search-trigger" type="button" aria-label="Search tools"><svg class="uc-icon" aria-hidden="true" focusable="false"><use href="/shared/icons.svg#search"></use></svg><kbd data-search-shortcut>Ctrl K</kbd></button><a class="language-link" href="/zh/sql/">中文</a></div></nav></header>
 <main class="page-shell">
-  <section class="hero"><h1>SQL Formatter &amp; Minifier</h1><p>Format readable SQL or compact its whitespace locally. Choose a dialect-aware lexical mode; statements are never executed or sent anywhere.</p></section>
+  <section class="hero"><a class="directory-back" href="/#categories">All tools</a><h1>SQL Formatter &amp; Minifier</h1><p>Format readable SQL or compact its whitespace locally. Choose a dialect-aware lexical mode; statements are never executed or sent anywhere.</p></section>
   <section class="tool-card sql-card" aria-label="Local SQL formatter and minifier">
     <p class="local-processing-note">Your SQL stays in this browser. It is not uploaded, saved, or added to recent-tool history.</p>
     <div class="sql-controls">

@@ -8,7 +8,8 @@
   <link rel="icon" href="/images/favicon.ico" sizes="any">
   <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
-  <meta name="theme-color" content="#08111f">
+  <meta name="theme-color" content="#fafaf6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#151e19" media="(prefers-color-scheme: dark)">
   <title>Unix 时间戳与日期转换器｜时区与精确单位 | UtilCover</title>
   <meta name="description" content="转换 Unix 秒、毫秒、微秒和纳秒，并使用浏览器 Intl API 按所选时区显示，精确保留亚毫秒输入。">
   <link rel="canonical" href="https://www.utilcover.com/zh/timestamp/">
@@ -16,6 +17,7 @@
   <link rel="alternate" hreflang="zh-CN" href="https://www.utilcover.com/zh/timestamp/">
   <link rel="alternate" hreflang="x-default" href="https://www.utilcover.com/timestamp/">
   <link rel="stylesheet" href="/shared/tools.css">
+  <link rel="stylesheet" href="/shared/workbench.css">
   <meta property="og:title" content="Unix 时间戳与日期转换器｜时区与精确单位 | UtilCover">
   <meta property="og:description" content="转换 Unix 秒、毫秒、微秒和纳秒，并使用浏览器 Intl API 按所选时区显示，精确保留亚毫秒输入。">
   <meta property="og:type" content="website">
@@ -64,9 +66,9 @@
   </script>
 </head>
 <body class="tool-directory-page">
-<header class="site-header"><nav class="nav-shell" aria-label="主导航"><div class="brand-cluster"><a class="brand" href="/zh/"><img src="/images/logo.svg" alt="UtilCover" width="178" height="44"></a><span class="nav-trust">仅在本地处理，不会上传</span></div><div class="platform-nav nav-links"><a href="/zh/#popular-tools">工具</a><a href="/zh/#categories">分类</a><a href="/zh/privacy/">隐私</a><a href="/zh/about/">关于</a><button class="search-trigger" type="button" aria-label="搜索工具">⌕ <kbd>Ctrl K</kbd></button><a class="language-link" href="/timestamp/?lang=en">英文</a></div></nav></header>
+<header class="site-header"><nav class="nav-shell" aria-label="主导航"><div class="brand-cluster"><a class="brand" href="/zh/"><img src="/images/logo.svg" alt="UtilCover" width="178" height="44"></a><span class="nav-trust">仅在本地处理，不会上传</span></div><div class="platform-nav nav-links"><a href="/zh/#popular-tools">常用工具</a><a href="/zh/#categories">工具目录</a><a href="/zh/privacy/">隐私</a><a href="/zh/about/">关于</a><button class="search-trigger" type="button" aria-label="搜索工具"><svg class="uc-icon" aria-hidden="true" focusable="false"><use href="/shared/icons.svg#search"></use></svg><kbd data-search-shortcut>Ctrl K</kbd></button><a class="language-link" href="/timestamp/?lang=en">英文</a></div></nav></header>
 <main class="page-shell">
-  <section class="hero"><h1>Unix 时间戳转换器</h1><p>在 Unix 各精度单位、所选时区日期与 ISO 8601 UTC 之间转换。</p></section>
+  <section class="hero"><a class="directory-back" href="/zh/#categories">全部工具</a><h1>Unix 时间戳转换器</h1><p>在 Unix 各精度单位、所选时区日期与 ISO 8601 UTC 之间转换。</p></section>
   <section class="tool-card"><div class="grid-2"><div class="field"><label for="unixInput">Unix 时间戳</label><input id="unixInput" type="text" inputmode="decimal"><select id="unixUnit" aria-label="时间戳单位"><option value="auto">自动检测（现代日期）</option><option value="seconds">秒</option><option value="milliseconds">毫秒</option><option value="microseconds">微秒（精确）</option><option value="nanoseconds">纳秒（精确）</option></select><button id="convertUnix">转换时间戳</button></div><div class="field"><label for="dateInput">所选时区中的日期和时间</label><input id="dateInput" type="datetime-local"><small>该输入会按所选时区解释。</small><button id="convertDate">转换日期</button></div></div><div class="actions"><button id="useCurrentTime" class="secondary">使用当前时间</button><label for="timezoneSelect">输入与显示时区</label><select id="timezoneSelect"><option value="local">本地时区</option><option value="UTC">UTC</option><option value="Asia/Singapore">Asia/Singapore</option><option value="America/New_York">America/New_York</option><option value="Europe/London">Europe/London</option><option value="Asia/Tokyo">Asia/Tokyo</option></select></div><div class="result-grid"><div class="result-item"><span>Unix 秒</span><code id="resultSeconds">—</code><button class="secondary" data-copy-target="resultSeconds">复制</button></div><div class="result-item"><span>Unix 毫秒</span><code id="resultMilliseconds">—</code><button class="secondary" data-copy-target="resultMilliseconds">复制</button></div><div class="result-item"><span>Unix 微秒（精确）</span><code id="resultMicroseconds">—</code><button class="secondary" data-copy-target="resultMicroseconds">复制</button></div><div class="result-item"><span>Unix 纳秒（精确）</span><code id="resultNanoseconds">—</code><button class="secondary" data-copy-target="resultNanoseconds">复制</button></div><div class="result-item"><span>ISO 8601 / UTC</span><code id="resultIso">—</code><button class="secondary" data-copy-target="resultIso">复制</button></div><div class="result-item"><span>所选时区时间</span><code id="resultLocal">—</code><button class="secondary" data-copy-target="resultLocal">复制</button></div></div><div id="timestampStatus" class="status" role="status">就绪</div></section>
 <section class="tool-guide" aria-labelledby="timestamp-guide-title">
     <div class="guide-intro"><p>时间戳说明</p><h2 id="timestamp-guide-title">在纪元数值与所选时区日期之间转换</h2><p>Unix 时间戳以纪元为基准记录经过的时间。本页把同一时刻显示为整数秒、归一化毫秒、ISO 8601 UTC 和所选时区时间；日期控件中的钟表时间也会按所选时区解释后转为纪元数值。</p></div>

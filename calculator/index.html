@@ -8,7 +8,8 @@
   <link rel="icon" href="/images/favicon.ico" sizes="any">
   <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
-  <meta name="theme-color" content="#08111f">
+  <meta name="theme-color" content="#fafaf6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#151e19" media="(prefers-color-scheme: dark)">
   <title>Basic Online Arithmetic Calculator with Keyboard | UtilCover</title>
   <meta name="description" content="Add, subtract, multiply and divide with keyboard controls and immediate sequential calculation in your browser.">
   <link rel="canonical" href="https://www.utilcover.com/calculator/">
@@ -17,6 +18,7 @@
   <link rel="alternate" hreflang="x-default" href="https://www.utilcover.com/calculator/">
   <link rel="stylesheet" href="/shared/tools.css">
   <link rel="stylesheet" href="/calculator/calculator.css">
+  <link rel="stylesheet" href="/shared/workbench.css">
   <meta property="og:title" content="Basic Online Arithmetic Calculator with Keyboard | UtilCover">
   <meta property="og:description" content="Perform basic arithmetic by keyboard or buttons with immediate sequential execution.">
   <meta property="og:type" content="website">
@@ -65,9 +67,9 @@
   </script>
 </head>
 <body class="tool-directory-page calculator-page">
-<header class="site-header"><nav class="nav-shell" aria-label="Primary navigation"><div class="brand-cluster"><a class="brand" href="/"><img src="/images/logo.svg" alt="UtilCover" width="178" height="44"></a><span class="nav-trust">Processed locally — never uploaded</span></div><div class="platform-nav nav-links"><a href="/#popular-tools">Tools</a><a href="/#categories">Categories</a><a href="/privacy/">Privacy</a><a href="/about/">About</a><button class="search-trigger" type="button" aria-label="Search tools">⌕ <kbd>Ctrl K</kbd></button><a class="language-link" href="/zh/calculator/">中文</a></div></nav></header>
+<header class="site-header"><nav class="nav-shell" aria-label="Primary navigation"><div class="brand-cluster"><a class="brand" href="/"><img src="/images/logo.svg" alt="UtilCover" width="178" height="44"></a><span class="nav-trust">Processed locally — never uploaded</span></div><div class="platform-nav nav-links"><a href="/#popular-tools">Popular tools</a><a href="/#categories">Directory</a><a href="/privacy/">Privacy</a><a href="/about/">About</a><button class="search-trigger" type="button" aria-label="Search tools"><svg class="uc-icon" aria-hidden="true" focusable="false"><use href="/shared/icons.svg#search"></use></svg><kbd data-search-shortcut>Ctrl K</kbd></button><a class="language-link" href="/zh/calculator/">中文</a></div></nav></header>
 <main class="page-shell">
-  <section class="hero"><h1>Web Calculator</h1><p>Fast everyday arithmetic with mouse and keyboard support.</p></section>
+  <section class="hero"><a class="directory-back" href="/#categories">All tools</a><h1>Web Calculator</h1><p>Fast everyday arithmetic with mouse and keyboard support.</p></section>
   <section class="tool-card calculator-panel" aria-label="Basic calculator">
     <div class="display-panel">
       <output id="calculatorDisplay" class="calculator-display" dir="ltr" aria-live="polite">0</output>

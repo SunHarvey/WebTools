@@ -46,8 +46,8 @@ test('Phase 1 homepage presents brand, popular tools and reusable categories', (
     assert.match(html, /id="categories"/);
     assert.match(html, /data-tool-category=/);
   }
-  assert.match(read('index.html'), /Private browser tools\. Nothing uploaded\./);
-  assert.match(read('zh/index.html'), /实用浏览器工具，数据无需上传。/);
+  assert.match(read('index.html').replace(/<[^>]+>/g, ''), /Private browser tools\. Nothing uploaded\./);
+  assert.match(read('zh/index.html').replace(/<[^>]+>/g, ''), /实用浏览器工具，\s*数据无需上传。/);
   const metadata = read('shared/tools-data.js');
   assert.match(metadata, /category:\s*'developer'/);
   assert.match(metadata, /popular:\s*true/);

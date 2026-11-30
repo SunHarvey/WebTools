@@ -8,7 +8,8 @@
   <link rel="icon" href="/images/favicon.ico" sizes="any">
   <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
-  <meta name="theme-color" content="#08111f">
+  <meta name="theme-color" content="#fafaf6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#151e19" media="(prefers-color-scheme: dark)">
   <title>基础在线算术计算器：支持键盘 | UtilCover</title>
   <meta name="description" content="进行加、减、乘、除，支持页面按键和键盘，并在浏览器中按连续步骤即时计算。">
   <link rel="canonical" href="https://www.utilcover.com/zh/calculator/">
@@ -17,6 +18,7 @@
   <link rel="alternate" hreflang="x-default" href="https://www.utilcover.com/calculator/">
   <link rel="stylesheet" href="/shared/tools.css">
   <link rel="stylesheet" href="/calculator/calculator.css">
+  <link rel="stylesheet" href="/shared/workbench.css">
   <meta property="og:title" content="基础在线算术计算器：支持键盘 | UtilCover">
   <meta property="og:description" content="通过键盘或页面按键完成基础算术，并按输入顺序即时执行。">
   <meta property="og:type" content="website">
@@ -65,9 +67,9 @@
   </script>
 </head>
 <body class="tool-directory-page calculator-page">
-<header class="site-header"><nav class="nav-shell" aria-label="主导航"><div class="brand-cluster"><a class="brand" href="/zh/"><img src="/images/logo.svg" alt="UtilCover" width="178" height="44"></a><span class="nav-trust">仅在本地处理，不会上传</span></div><div class="platform-nav nav-links"><a href="/zh/#popular-tools">工具</a><a href="/zh/#categories">分类</a><a href="/zh/privacy/">隐私</a><a href="/zh/about/">关于</a><button class="search-trigger" type="button" aria-label="搜索工具">⌕ <kbd>Ctrl K</kbd></button><a class="language-link" href="/calculator/?lang=en">英文</a></div></nav></header>
+<header class="site-header"><nav class="nav-shell" aria-label="主导航"><div class="brand-cluster"><a class="brand" href="/zh/"><img src="/images/logo.svg" alt="UtilCover" width="178" height="44"></a><span class="nav-trust">仅在本地处理，不会上传</span></div><div class="platform-nav nav-links"><a href="/zh/#popular-tools">常用工具</a><a href="/zh/#categories">工具目录</a><a href="/zh/privacy/">隐私</a><a href="/zh/about/">关于</a><button class="search-trigger" type="button" aria-label="搜索工具"><svg class="uc-icon" aria-hidden="true" focusable="false"><use href="/shared/icons.svg#search"></use></svg><kbd data-search-shortcut>Ctrl K</kbd></button><a class="language-link" href="/calculator/?lang=en">英文</a></div></nav></header>
 <main class="page-shell">
-  <section class="hero"><h1>网页计算器</h1><p>支持鼠标和键盘操作的快速日常算术计算。</p></section>
+  <section class="hero"><a class="directory-back" href="/zh/#categories">全部工具</a><h1>网页计算器</h1><p>支持鼠标和键盘操作的快速日常算术计算。</p></section>
   <section class="tool-card calculator-panel" aria-label="基础计算器">
     <div class="display-panel">
       <output id="calculatorDisplay" class="calculator-display" dir="ltr" aria-live="polite">0</output>

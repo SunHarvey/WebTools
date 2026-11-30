@@ -8,7 +8,8 @@
   <link rel="icon" href="/images/favicon.ico" sizes="any">
   <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
-  <meta name="theme-color" content="#08111f">
+  <meta name="theme-color" content="#fafaf6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#151e19" media="(prefers-color-scheme: dark)">
   <title>Cron 表达式解析器与下次运行时间计算器 | UtilCover</title>
   <meta name="description" content="解析标准五字段数字 Cron 表达式，查看字段说明，并按 IANA 时区预览接下来五次运行时间。所有计算均在浏览器本地完成。">
   <link rel="canonical" href="https://www.utilcover.com/zh/cron/">
@@ -18,12 +19,12 @@
   <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/shared/tools.css">
   <link rel="stylesheet" href="/cron/cron.css">
+  <link rel="stylesheet" href="/shared/workbench.css">
   <meta property="og:title" content="Cron 表达式解析器与下次运行时间计算器 | UtilCover">
   <meta property="og:description" content="解析五字段 Cron 计划，并按所选时区在浏览器本地预览后续运行时间。">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://www.utilcover.com/zh/cron/">
   <meta property="og:image" content="https://www.utilcover.com/images/og-image.jpg">
-  <script src="/shared/locale-redirect.js"></script>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -67,9 +68,9 @@
   </script>
 </head>
 <body class="tool-directory-page">
-<header class="site-header"><nav class="nav-shell" aria-label="主导航"><div class="brand-cluster"><a class="brand" href="/zh/"><img src="/images/logo.svg" alt="UtilCover" width="178" height="44"></a><span class="nav-trust">仅在本地处理，不会上传</span></div><div class="platform-nav nav-links"><a href="/zh/#popular-tools">工具</a><a href="/zh/#categories">分类</a><a href="/zh/privacy/">隐私</a><a href="/zh/about/">关于</a><button class="search-trigger" type="button" aria-label="搜索工具">⌕ <kbd>Ctrl K</kbd></button><a class="language-link" href="/cron/">English</a></div></nav></header>
+<header class="site-header"><nav class="nav-shell" aria-label="主导航"><div class="brand-cluster"><a class="brand" href="/zh/"><img src="/images/logo.svg" alt="UtilCover" width="178" height="44"></a><span class="nav-trust">仅在本地处理，不会上传</span></div><div class="platform-nav nav-links"><a href="/zh/#popular-tools">常用工具</a><a href="/zh/#categories">工具目录</a><a href="/zh/privacy/">隐私</a><a href="/zh/about/">关于</a><button class="search-trigger" type="button" aria-label="搜索工具"><svg class="uc-icon" aria-hidden="true" focusable="false"><use href="/shared/icons.svg#search"></use></svg><kbd data-search-shortcut>Ctrl K</kbd></button><a class="language-link" href="/cron/">English</a></div></nav></header>
 <main class="page-shell">
-  <section class="hero"><h1>Cron 表达式解析器</h1><p>理解五字段 Cron 计划，并按所选时区预览接下来的五次运行时间。</p></section>
+  <section class="hero"><a class="directory-back" href="/zh/#categories">全部工具</a><h1>Cron 表达式解析器</h1><p>理解五字段 Cron 计划，并按所选时区预览接下来的五次运行时间。</p></section>
   <section class="tool-card cron-card" aria-label="Cron 表达式解析器">
     <p class="local-processing-note">表达式仅保留在当前浏览器中，不会上传或保存。</p>
     <div class="field"><label for="cronExpression">五字段 Cron 表达式</label><input id="cronExpression" type="text" maxlength="200" autocomplete="off" spellcheck="false" placeholder="*/5 * * * *" aria-describedby="cronSyntax"><small id="cronSyntax">分钟 · 小时 · 日期 · 月份 · 星期</small></div>

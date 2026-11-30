@@ -7,7 +7,8 @@
   <link rel="icon" href="/images/favicon.ico" sizes="any">
   <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
-  <meta name="theme-color" content="#08111f">
+  <meta name="theme-color" content="#fafaf6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#151e19" media="(prefers-color-scheme: dark)">
   <title>Private Browser Tools — JSON, Image, QR, Hash &amp; More | UtilCover</title>
   <meta name="description" content="Fast, privacy-first tools for JSON, images, QR codes, hashes and everyday tasks, processed locally in your browser.">
   <link rel="canonical" href="https://www.utilcover.com/">
@@ -20,6 +21,7 @@
   <meta property="og:url" content="https://www.utilcover.com/">
   <meta property="og:image" content="https://www.utilcover.com/images/og-image.jpg">
   <link rel="stylesheet" href="/shared/tools.css">
+  <link rel="stylesheet" href="/shared/catalog.css">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -46,4 +48,82 @@
 }
   </script>
 </head>
-<body class="home-directory"><header class="site-header"><nav class="nav-shell" aria-label="Primary navigation"><div class="brand-cluster"><a class="brand" href="/"><img src="/images/logo.svg" alt="UtilCover" width="178" height="44"></a><span class="nav-trust">Processed locally — never uploaded</span></div><div class="platform-nav nav-links"><a href="/#popular-tools">Tools</a><a href="/#categories">Categories</a><a href="/privacy/">Privacy</a><a href="/about/">About</a><button class="search-trigger" type="button" aria-label="Search tools">⌕ <kbd>Ctrl K</kbd></button><a class="language-link" href="/zh/">中文</a></div></nav></header><main class="page-shell"><section class="hero"><h1>Private browser tools. Nothing uploaded.</h1><p>JSON, images, QR codes, hashes and everyday utilities — processed entirely on your device.</p><ul class="value-points"><li>100% browser-side</li><li>No account</li><li>Your input stays local</li></ul></section><section id="popular-tools"><div class="section-heading"><h2>Popular tools</h2></div><div class="tool-grid"><a class="tool-tile" data-tool-category="developer" href="/json/"><div class="tool-icon">{ }</div><h3>JSON Formatter</h3><p>Format, minify, validate and explore JSON.</p></a><a class="tool-tile" data-tool-category="design" href="/image/"><div class="tool-icon">▧</div><h3>Image Compressor</h3><p>Resize, compress and convert images locally.</p></a><a class="tool-tile" data-tool-category="design" href="/qr/"><div class="tool-icon">▦</div><h3>QR Generator</h3><p>Create text, URL and Wi-Fi QR codes.</p></a><a class="tool-tile" data-tool-category="developer" href="/timestamp/"><div class="tool-icon">🕒</div><h3>Timestamp Converter</h3><p>Convert Unix timestamps across timezones.</p></a><a class="tool-tile" data-tool-category="developer" href="/uuid/"><div class="tool-icon">#</div><h3>UUID Generator</h3><p>Generate secure UUID v4 and v7 values.</p></a><a class="tool-tile" data-tool-category="security" href="/password/"><div class="tool-icon">🔐</div><h3>Password Generator</h3><p>Generate secure passwords with Web Crypto.</p></a></div></section><section class="saved-tools" id="favorite-tools" hidden><h2>Favorites</h2><div class="saved-tool-list"></div></section><section class="saved-tools" id="recent-tools" hidden><h2>Recent tools</h2><div class="saved-tool-list"></div></section><section id="categories"><div class="section-heading"><h2>All tools by category</h2></div><div class="category-grid"><section class="category-card" data-tool-category="developer"><h3>Developer</h3><div class="category-links"><a href="/json/">JSON Formatter</a><a href="/encode/">Base64 &amp; URL</a><a href="/timestamp/">Timestamp Converter</a><a href="/uuid/">UUID Generator</a><a href="/hash/">SHA Hash Tool</a><a href="/regex/">Regex Tester</a><a href="/cron/">Cron Expression Parser</a><a href="/base64/">Base64 Encoder</a><a href="/url-encoder/">URL Encoder</a><a href="/yaml/">YAML Formatter</a><a href="/xml/">XML Formatter</a><a href="/csv/">CSV / TSV ↔ JSON Converter</a><a href="/sql/">SQL Formatter &amp; Minifier</a><a href="/pdf/">PDF Merger</a><a href="/pdf-page-editor/">PDF Page Editor</a><a href="/pdf-split/">PDF Splitter &amp; Page Extractor</a></div></section><section class="category-card" data-tool-category="design"><h3>Image &amp; Design</h3><div class="category-links"><a href="/image/">Image Compressor</a><a href="/qr/">QR Generator</a><a href="/color/">Color &amp; Contrast</a><a href="/image-to-pdf/">JPG &amp; PNG to PDF</a></div></section><section class="category-card" data-tool-category="productivity"><h3>Text &amp; Productivity</h3><div class="category-links"><a href="/text/">Text Toolkit</a><a href="/text-diff/">Text Diff Checker</a><a href="/unit/">Unit Converter</a><a href="/calculator/">Calculator</a></div></section><section class="category-card" data-tool-category="security"><h3>Security</h3><div class="category-links"><a href="/jwt/">JWT Decoder</a><a href="/password/">Password Generator</a></div></section></div></section></main><footer><nav class="footer-nav" aria-label="Footer navigation"><a href="/privacy/">Privacy</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/licenses/">Licenses</a><a href="https://github.com/SunHarvey/WebTools" target="_blank" rel="noopener noreferrer">GitHub</a></nav><p>UtilCover · Private, fast, client-side utilities</p></footer><script src="/shared/tools-data.js"></script><script src="/shared/site.js"></script><script src="/shared/locale-redirect.js"></script></body></html>
+<body class="home-directory"><header class="site-header"><nav class="nav-shell" aria-label="Primary navigation"><div class="brand-cluster"><a class="brand" href="/"><img src="/images/logo.svg" alt="UtilCover" width="178" height="44"></a><span class="nav-trust">Processed locally — never uploaded</span></div><div class="platform-nav nav-links"><a href="/#popular-tools">Popular tools</a><a href="/#categories">Directory</a><a href="/privacy/">Privacy</a><a href="/about/">About</a><button class="search-trigger" type="button" aria-label="Search tools"><svg class="uc-icon" aria-hidden="true" focusable="false"><use href="/shared/icons.svg#search"></use></svg><kbd data-search-shortcut>Ctrl K</kbd></button><a class="language-link" href="/zh/">中文</a></div></nav></header><main class="page-shell"><section class="catalog-hero" aria-labelledby="catalog-title">
+    <div class="hero-copy">
+      <div class="catalog-count"><span aria-hidden="true"></span>26 LOCAL UTILITIES</div>
+      <h1 id="catalog-title">Private browser tools. <em>Nothing uploaded.</em></h1>
+      <p>Format JSON, compress images, generate QR codes and more. Your everyday utilities, right in your browser.</p>
+      <button type="button" class="hero-search" data-open-search><svg class="uc-icon" aria-hidden="true" focusable="false"><use href="/shared/icons.svg#search"></use></svg><span>Find a tool…</span><kbd data-search-shortcut>Ctrl K</kbd></button>
+      <ul class="value-points"><li><svg class="uc-icon" aria-hidden="true" focusable="false"><use href="/shared/icons.svg#check"></use></svg>No account needed</li><li><svg class="uc-icon" aria-hidden="true" focusable="false"><use href="/shared/icons.svg#check"></use></svg>Runs on your device</li></ul>
+    </div>
+    <div class="hero-art" aria-hidden="true"><img src="/shared/art/pocket-toolbox.webp" width="1080" height="720" fetchpriority="high" alt=""></div>
+  </section>
+<section id="popular-tools"><div class="section-heading"><h2>Popular tools</h2><a class="browse-all" href="#categories">View all tools <svg class="uc-icon" aria-hidden="true" focusable="false"><use href="/shared/icons.svg#arrow"></use></svg></a></div>
+    <div class="tool-grid"><a class="tool-tile" data-tool-category="developer" data-tool="json" href="/json/">
+    <div class="tile-top"><span class="tool-icon"><svg class="uc-icon" aria-hidden="true" focusable="false"><use href="/shared/icons.svg#json"></use></svg></span><span class="tile-category">Developer</span></div>
+    <h3>JSON Formatter</h3>
+    <p>Format, minify, validate and explore JSON.</p>
+    <span class="tile-go"><svg class="uc-icon" aria-hidden="true" focusable="false"><use href="/shared/icons.svg#arrow-up"></use></svg></span>
+  </a>
+<a class="tool-tile" data-tool-category="design" data-tool="image" href="/image/">
+    <div class="tile-top"><span class="tool-icon"><svg class="uc-icon" aria-hidden="true" focusable="false"><use href="/shared/icons.svg#image"></use></svg></span><span class="tile-category">Image &amp; Design</span></div>
+    <h3>Image Compressor</h3>
+    <p>Resize, compress and convert images locally.</p>
+    <span class="tile-go"><svg class="uc-icon" aria-hidden="true" focusable="false"><use href="/shared/icons.svg#arrow-up"></use></svg></span>
+  </a>
+<a class="tool-tile" data-tool-category="design" data-tool="qr" href="/qr/">
+    <div class="tile-top"><span class="tool-icon"><svg class="uc-icon" aria-hidden="true" focusable="false"><use href="/shared/icons.svg#qr"></use></svg></span><span class="tile-category">Image &amp; Design</span></div>
+    <h3>QR Generator</h3>
+    <p>Create text, URL and Wi-Fi QR codes.</p>
+    <span class="tile-go"><svg class="uc-icon" aria-hidden="true" focusable="false"><use href="/shared/icons.svg#arrow-up"></use></svg></span>
+  </a>
+<a class="tool-tile" data-tool-category="developer" data-tool="timestamp" href="/timestamp/">
+    <div class="tile-top"><span class="tool-icon"><svg class="uc-icon" aria-hidden="true" focusable="false"><use href="/shared/icons.svg#timestamp"></use></svg></span><span class="tile-category">Developer</span></div>
+    <h3>Timestamp Converter</h3>
+    <p>Convert Unix timestamps across timezones.</p>
+    <span class="tile-go"><svg class="uc-icon" aria-hidden="true" focusable="false"><use href="/shared/icons.svg#arrow-up"></use></svg></span>
+  </a>
+<a class="tool-tile" data-tool-category="developer" data-tool="uuid" href="/uuid/">
+    <div class="tile-top"><span class="tool-icon"><svg class="uc-icon" aria-hidden="true" focusable="false"><use href="/shared/icons.svg#uuid"></use></svg></span><span class="tile-category">Developer</span></div>
+    <h3>UUID Generator</h3>
+    <p>Generate secure UUID v4 and v7 values.</p>
+    <span class="tile-go"><svg class="uc-icon" aria-hidden="true" focusable="false"><use href="/shared/icons.svg#arrow-up"></use></svg></span>
+  </a>
+<a class="tool-tile" data-tool-category="security" data-tool="password" href="/password/">
+    <div class="tile-top"><span class="tool-icon"><svg class="uc-icon" aria-hidden="true" focusable="false"><use href="/shared/icons.svg#password"></use></svg></span><span class="tile-category">Security</span></div>
+    <h3>Password Generator</h3>
+    <p>Generate secure passwords with Web Crypto.</p>
+    <span class="tile-go"><svg class="uc-icon" aria-hidden="true" focusable="false"><use href="/shared/icons.svg#arrow-up"></use></svg></span>
+  </a></div>
+  </section>
+<section class="saved-tools" id="favorite-tools" hidden><h2>Favorites</h2><div class="saved-tool-list"></div></section>
+<section class="saved-tools" id="recent-tools" hidden><h2>Recently used</h2><div class="saved-tool-list"></div></section>
+<section id="categories"><div class="section-heading"><h2>Tool directory</h2></div>
+    <div class="catalog-filters" role="group" aria-label="Filter by category" hidden><button type="button" data-category-filter="all" aria-pressed="true">All tools</button><button type="button" data-category-filter="developer" aria-pressed="false">Developer</button><button type="button" data-category-filter="design" aria-pressed="false">Image &amp; Design</button><button type="button" data-category-filter="productivity" aria-pressed="false">Text &amp; Productivity</button><button type="button" data-category-filter="security" aria-pressed="false">Security</button></div>
+    <div class="category-grid"><section class="category-card" data-tool-category="developer"><h3><svg class="uc-icon" aria-hidden="true" focusable="false"><use href="/shared/icons.svg#developer"></use></svg>Developer<span>16</span></h3><div class="category-links"><a href="/json/">JSON Formatter<svg class="uc-icon" aria-hidden="true" focusable="false"><use href="/shared/icons.svg#arrow-up"></use></svg></a>
+<a href="/encode/">Base64 &amp; URL<svg class="uc-icon" aria-hidden="true" focusable="false"><use href="/shared/icons.svg#arrow-up"></use></svg></a>
+<a href="/timestamp/">Timestamp Converter<svg class="uc-icon" aria-hidden="true" focusable="false"><use href="/shared/icons.svg#arrow-up"></use></svg></a>
+<a href="/uuid/">UUID Generator<svg class="uc-icon" aria-hidden="true" focusable="false"><use href="/shared/icons.svg#arrow-up"></use></svg></a>
+<a href="/hash/">SHA Hash Tool<svg class="uc-icon" aria-hidden="true" focusable="false"><use href="/shared/icons.svg#arrow-up"></use></svg></a>
+<a href="/regex/">Regex Tester<svg class="uc-icon" aria-hidden="true" focusable="false"><use href="/shared/icons.svg#arrow-up"></use></svg></a>
+<a href="/cron/">Cron Expression Parser<svg class="uc-icon" aria-hidden="true" focusable="false"><use href="/shared/icons.svg#arrow-up"></use></svg></a>
+<a href="/base64/">Base64 Encoder<svg class="uc-icon" aria-hidden="true" focusable="false"><use href="/shared/icons.svg#arrow-up"></use></svg></a>
+<a href="/url-encoder/">URL Encoder<svg class="uc-icon" aria-hidden="true" focusable="false"><use href="/shared/icons.svg#arrow-up"></use></svg></a>
+<a href="/yaml/">YAML Formatter<svg class="uc-icon" aria-hidden="true" focusable="false"><use href="/shared/icons.svg#arrow-up"></use></svg></a>
+<a href="/xml/">XML Formatter<svg class="uc-icon" aria-hidden="true" focusable="false"><use href="/shared/icons.svg#arrow-up"></use></svg></a>
+<a href="/csv/">CSV / TSV ↔ JSON Converter<svg class="uc-icon" aria-hidden="true" focusable="false"><use href="/shared/icons.svg#arrow-up"></use></svg></a>
+<a href="/sql/">SQL Formatter &amp; Minifier<svg class="uc-icon" aria-hidden="true" focusable="false"><use href="/shared/icons.svg#arrow-up"></use></svg></a>
+<a href="/pdf/">PDF Merger<svg class="uc-icon" aria-hidden="true" focusable="false"><use href="/shared/icons.svg#arrow-up"></use></svg></a>
+<a href="/pdf-page-editor/">PDF Page Editor<svg class="uc-icon" aria-hidden="true" focusable="false"><use href="/shared/icons.svg#arrow-up"></use></svg></a>
+<a href="/pdf-split/">PDF Splitter &amp; Page Extractor<svg class="uc-icon" aria-hidden="true" focusable="false"><use href="/shared/icons.svg#arrow-up"></use></svg></a></div></section>
+<section class="category-card" data-tool-category="design"><h3><svg class="uc-icon" aria-hidden="true" focusable="false"><use href="/shared/icons.svg#design"></use></svg>Image &amp; Design<span>4</span></h3><div class="category-links"><a href="/image/">Image Compressor<svg class="uc-icon" aria-hidden="true" focusable="false"><use href="/shared/icons.svg#arrow-up"></use></svg></a>
+<a href="/qr/">QR Generator<svg class="uc-icon" aria-hidden="true" focusable="false"><use href="/shared/icons.svg#arrow-up"></use></svg></a>
+<a href="/color/">Color &amp; Contrast<svg class="uc-icon" aria-hidden="true" focusable="false"><use href="/shared/icons.svg#arrow-up"></use></svg></a>
+<a href="/image-to-pdf/">JPG &amp; PNG to PDF<svg class="uc-icon" aria-hidden="true" focusable="false"><use href="/shared/icons.svg#arrow-up"></use></svg></a></div></section>
+<section class="category-card" data-tool-category="productivity"><h3><svg class="uc-icon" aria-hidden="true" focusable="false"><use href="/shared/icons.svg#productivity"></use></svg>Text &amp; Productivity<span>4</span></h3><div class="category-links"><a href="/text/">Text Toolkit<svg class="uc-icon" aria-hidden="true" focusable="false"><use href="/shared/icons.svg#arrow-up"></use></svg></a>
+<a href="/text-diff/">Text Diff Checker<svg class="uc-icon" aria-hidden="true" focusable="false"><use href="/shared/icons.svg#arrow-up"></use></svg></a>
+<a href="/unit/">Unit Converter<svg class="uc-icon" aria-hidden="true" focusable="false"><use href="/shared/icons.svg#arrow-up"></use></svg></a>
+<a href="/calculator/">Calculator<svg class="uc-icon" aria-hidden="true" focusable="false"><use href="/shared/icons.svg#arrow-up"></use></svg></a></div></section>
+<section class="category-card" data-tool-category="security"><h3><svg class="uc-icon" aria-hidden="true" focusable="false"><use href="/shared/icons.svg#security"></use></svg>Security<span>2</span></h3><div class="category-links"><a href="/jwt/">JWT Decoder<svg class="uc-icon" aria-hidden="true" focusable="false"><use href="/shared/icons.svg#arrow-up"></use></svg></a>
+<a href="/password/">Password Generator<svg class="uc-icon" aria-hidden="true" focusable="false"><use href="/shared/icons.svg#arrow-up"></use></svg></a></div></section></div>
+  </section></main><footer><nav class="footer-nav" aria-label="Footer navigation"><a href="/privacy/">Privacy</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/licenses/">Licenses</a><a href="https://github.com/SunHarvey/WebTools" target="_blank" rel="noopener noreferrer">GitHub</a></nav><p>UtilCover · Private, fast, client-side utilities</p></footer><script src="/shared/tools-data.js"></script><script src="/shared/site.js"></script><script src="/shared/locale-redirect.js"></script></body></html>

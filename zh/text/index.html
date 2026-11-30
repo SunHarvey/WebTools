@@ -8,7 +8,8 @@
   <link rel="icon" href="/images/favicon.ico" sizes="any">
   <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
-  <meta name="theme-color" content="#08111f">
+  <meta name="theme-color" content="#fafaf6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#151e19" media="(prefers-color-scheme: dark)">
   <title>字数与字符计数、文本清理工具 | UtilCover</title>
   <meta name="description" content="统计字数和字符，删除重复行或空白行，并完成排序、首尾空白清理和大小写转换。">
   <link rel="canonical" href="https://www.utilcover.com/zh/text/">
@@ -16,6 +17,7 @@
   <link rel="alternate" hreflang="zh-CN" href="https://www.utilcover.com/zh/text/">
   <link rel="alternate" hreflang="x-default" href="https://www.utilcover.com/text/">
   <link rel="stylesheet" href="/shared/tools.css">
+  <link rel="stylesheet" href="/shared/workbench.css">
   <meta property="og:title" content="字数与字符计数、文本清理工具 | UtilCover">
   <meta property="og:description" content="统计字数和字符，删除重复行或空白行，并完成排序、首尾空白清理和大小写转换。">
   <meta property="og:type" content="website">
@@ -64,9 +66,9 @@
   </script>
 </head>
 <body class="tool-directory-page">
-<header class="site-header"><nav class="nav-shell" aria-label="主导航"><div class="brand-cluster"><a class="brand" href="/zh/"><img src="/images/logo.svg" alt="UtilCover" width="178" height="44"></a><span class="nav-trust">仅在本地处理，不会上传</span></div><div class="platform-nav nav-links"><a href="/zh/#popular-tools">工具</a><a href="/zh/#categories">分类</a><a href="/zh/privacy/">隐私</a><a href="/zh/about/">关于</a><button class="search-trigger" type="button" aria-label="搜索工具">⌕ <kbd>Ctrl K</kbd></button><a class="language-link" href="/text/?lang=en">英文</a></div></nav></header>
+<header class="site-header"><nav class="nav-shell" aria-label="主导航"><div class="brand-cluster"><a class="brand" href="/zh/"><img src="/images/logo.svg" alt="UtilCover" width="178" height="44"></a><span class="nav-trust">仅在本地处理，不会上传</span></div><div class="platform-nav nav-links"><a href="/zh/#popular-tools">常用工具</a><a href="/zh/#categories">工具目录</a><a href="/zh/privacy/">隐私</a><a href="/zh/about/">关于</a><button class="search-trigger" type="button" aria-label="搜索工具"><svg class="uc-icon" aria-hidden="true" focusable="false"><use href="/shared/icons.svg#search"></use></svg><kbd data-search-shortcut>Ctrl K</kbd></button><a class="language-link" href="/text/?lang=en">英文</a></div></nav></header>
 <main class="page-shell">
-  <section class="hero"><h1>文本计数与清理工具</h1><p>统计字符、单词、中文字符、行数和段落，并快速清理或转换文本。</p></section>
+  <section class="hero"><a class="directory-back" href="/zh/#categories">全部工具</a><h1>文本计数与清理工具</h1><p>统计字符、单词、中文字符、行数和段落，并快速清理或转换文本。</p></section>
   <section class="tool-card"><p class="local-processing-note">您的文本仅保留在当前浏览器中，绝不会上传。</p><div class="field"><label for="textInput">文本</label><textarea id="textInput" placeholder="在此粘贴或输入文本"></textarea></div><div class="stat-grid"><div class="stat"><strong data-stat="characters">0</strong><span>字符</span></div><div class="stat"><strong data-stat="charactersNoSpaces">0</strong><span>不含空格</span></div><div class="stat"><strong data-stat="words">0</strong><span>单词</span></div><div class="stat"><strong data-stat="chineseCharacters">0</strong><span>中文字符</span></div><div class="stat"><strong data-stat="lines">0</strong><span>行</span></div><div class="stat"><strong data-stat="paragraphs">0</strong><span>段落</span></div></div><div class="actions"><button data-text-action="trim">清理行首尾空格</button><button data-text-action="blanks" class="secondary">删除空白行</button><button data-text-action="dedupe" class="secondary">删除重复行</button><button data-text-action="sort" class="secondary">行排序</button><button data-text-action="upper" class="secondary">转为大写</button><button data-text-action="lower" class="secondary">转为小写</button><button data-text-action="title" class="secondary">转为标题格式</button><button id="copyText" class="secondary">复制</button><button id="clearText" class="danger">清空</button></div><div id="textStatus" class="status" role="status">就绪</div></section>
 <section class="tool-guide" aria-labelledby="text-guide-title">
     <div class="guide-intro"><p>文本整理指南</p><h2 id="text-guide-title">边统计，边整理粘贴进来的文本</h2><p>遇到表单字数限制、批量名单、商品编号或中英混排稿件时，可以先在这里核对字符、单词、汉字、行数与段落。所有统计会随输入更新；整理按钮直接处理当前文本，不会另开结果框，也不会把内容上传到服务器。</p></div>

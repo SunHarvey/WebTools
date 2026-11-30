@@ -8,7 +8,8 @@
   <link rel="icon" href="/images/favicon.ico" sizes="any">
   <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
-  <meta name="theme-color" content="#08111f">
+  <meta name="theme-color" content="#fafaf6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#151e19" media="(prefers-color-scheme: dark)">
   <title>Base64 编码解码与 URL 组件编解码 | UtilCover</title>
   <meta name="description" content="在浏览器中对 UTF-8 文本进行 Base64 编解码，或对 URL 组件进行百分号编码和解码。">
   <link rel="canonical" href="https://www.utilcover.com/zh/encode/">
@@ -16,6 +17,7 @@
   <link rel="alternate" hreflang="zh-CN" href="https://www.utilcover.com/zh/encode/">
   <link rel="alternate" hreflang="x-default" href="https://www.utilcover.com/encode/">
   <link rel="stylesheet" href="/shared/tools.css">
+  <link rel="stylesheet" href="/shared/workbench.css">
   <meta property="og:title" content="Base64 编码解码与 URL 组件编解码 | UtilCover">
   <meta property="og:description" content="在浏览器中对 UTF-8 文本进行 Base64 编解码，或对 URL 组件进行百分号编码和解码。">
   <meta property="og:type" content="website">
@@ -64,9 +66,9 @@
   </script>
 </head>
 <body class="tool-directory-page">
-<header class="site-header"><nav class="nav-shell" aria-label="主导航"><div class="brand-cluster"><a class="brand" href="/zh/"><img src="/images/logo.svg" alt="UtilCover" width="178" height="44"></a><span class="nav-trust">仅在本地处理，不会上传</span></div><div class="platform-nav nav-links"><a href="/zh/#popular-tools">工具</a><a href="/zh/#categories">分类</a><a href="/zh/privacy/">隐私</a><a href="/zh/about/">关于</a><button class="search-trigger" type="button" aria-label="搜索工具">⌕ <kbd>Ctrl K</kbd></button><a class="language-link" href="/encode/?lang=en">英文</a></div></nav></header>
+<header class="site-header"><nav class="nav-shell" aria-label="主导航"><div class="brand-cluster"><a class="brand" href="/zh/"><img src="/images/logo.svg" alt="UtilCover" width="178" height="44"></a><span class="nav-trust">仅在本地处理，不会上传</span></div><div class="platform-nav nav-links"><a href="/zh/#popular-tools">常用工具</a><a href="/zh/#categories">工具目录</a><a href="/zh/privacy/">隐私</a><a href="/zh/about/">关于</a><button class="search-trigger" type="button" aria-label="搜索工具"><svg class="uc-icon" aria-hidden="true" focusable="false"><use href="/shared/icons.svg#search"></use></svg><kbd data-search-shortcut>Ctrl K</kbd></button><a class="language-link" href="/encode/?lang=en">英文</a></div></nav></header>
 <main class="page-shell">
-  <section class="hero"><h1>Base64 与 URL 编解码工具</h1><p>在本地编码和解码 UTF-8 Base64 文本及 URL 组件，数据不会发送到任何地方。</p></section>
+  <section class="hero"><a class="directory-back" href="/zh/#categories">全部工具</a><h1>Base64 与 URL 编解码工具</h1><p>在本地编码和解码 UTF-8 Base64 文本及 URL 组件，数据不会发送到任何地方。</p></section>
   <section class="tool-card"><p class="local-processing-note">输入和结果仅保留在当前设备上，绝不会上传。</p><div class="grid-2"><div class="field"><label for="encodeInput">输入</label><textarea id="encodeInput" placeholder="文本、Base64 或 URL 编码值"></textarea></div><div class="field"><label for="encodeOutput">结果</label><textarea id="encodeOutput" class="output" readonly></textarea></div></div><div class="actions"><button id="base64Encode">Base64 编码</button><button id="base64Decode" class="secondary">Base64 解码</button><button id="urlEncode" class="secondary">URL 编码</button><button id="urlDecode" class="secondary">URL 解码</button><button id="swapEncode" class="secondary">交换</button><button id="copyEncode" class="secondary">复制结果</button><button id="clearEncode" class="danger">清空</button></div><div id="encodeStatus" class="status" role="status">就绪</div></section><aside class="info-card"><strong>安全支持 Unicode：</strong>Base64 编码时可正确处理中文、表情符号及其他 UTF-8 文本。</aside>
 <section class="tool-guide" aria-labelledby="encode-guide-title">
     <div class="guide-intro"><p>编解码说明</p><h2 id="encode-guide-title">处理 UTF-8 文本与单个 URL 组件</h2><p>接口字段要求 Base64 文本时，可使用左侧的 Base64 按钮；查询参数值或路径片段含有空格、中文、表情和保留符号时，则使用 URL 组件按钮。输入与结果并排显示，“交换”可以把结果送回输入框，方便检查往返转换。</p></div>

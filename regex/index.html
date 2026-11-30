@@ -8,7 +8,8 @@
   <link rel="icon" href="/images/favicon.ico" sizes="any">
   <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
-  <meta name="theme-color" content="#08111f">
+  <meta name="theme-color" content="#fafaf6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#151e19" media="(prefers-color-scheme: dark)">
   <title>Regex Tester &amp; JavaScript Regular Expression Tool | UtilCover</title>
   <meta name="description" content="Test JavaScript regular expressions locally, inspect matches and capture groups, highlight results, and preview replacements without uploading text.">
   <link rel="canonical" href="https://www.utilcover.com/regex/">
@@ -17,6 +18,7 @@
   <link rel="alternate" hreflang="x-default" href="https://www.utilcover.com/regex/">
   <link rel="stylesheet" href="/shared/tools.css">
   <link rel="stylesheet" href="/regex/regex.css">
+  <link rel="stylesheet" href="/shared/workbench.css">
   <meta property="og:title" content="Regex Tester &amp; JavaScript Regular Expression Tool | UtilCover">
   <meta property="og:description" content="Test JavaScript regex patterns, capture groups and replacements locally in your browser.">
   <meta property="og:type" content="website">
@@ -66,9 +68,9 @@
   </script>
 </head>
 <body class="tool-directory-page regex-page">
-<header class="site-header"><nav class="nav-shell" aria-label="Primary navigation"><div class="brand-cluster"><a class="brand" href="/"><img src="/images/logo.svg" alt="UtilCover" width="178" height="44"></a><span class="nav-trust">Processed locally — never uploaded</span></div><div class="platform-nav nav-links"><a href="/#popular-tools">Tools</a><a href="/#categories">Categories</a><a href="/privacy/">Privacy</a><a href="/about/">About</a><button class="search-trigger" type="button" aria-label="Search tools">⌕ <kbd>Ctrl K</kbd></button><a class="language-link" href="/zh/regex/">中文</a></div></nav></header>
+<header class="site-header"><nav class="nav-shell" aria-label="Primary navigation"><div class="brand-cluster"><a class="brand" href="/"><img src="/images/logo.svg" alt="UtilCover" width="178" height="44"></a><span class="nav-trust">Processed locally — never uploaded</span></div><div class="platform-nav nav-links"><a href="/#popular-tools">Popular tools</a><a href="/#categories">Directory</a><a href="/privacy/">Privacy</a><a href="/about/">About</a><button class="search-trigger" type="button" aria-label="Search tools"><svg class="uc-icon" aria-hidden="true" focusable="false"><use href="/shared/icons.svg#search"></use></svg><kbd data-search-shortcut>Ctrl K</kbd></button><a class="language-link" href="/zh/regex/">中文</a></div></nav></header>
 <main class="page-shell">
-  <section class="hero"><h1>Regex Tester</h1><p>Test JavaScript regular expressions, inspect capture groups and preview replacements locally.</p></section>
+  <section class="hero"><a class="directory-back" href="/#categories">All tools</a><h1>Regex Tester</h1><p>Test JavaScript regular expressions, inspect capture groups and preview replacements locally.</p></section>
   <section class="tool-card">
     <p class="local-processing-note">Your pattern, test text and replacement stay in this browser. They are never uploaded or saved by this tool.</p>
     <div class="regex-pattern-row">

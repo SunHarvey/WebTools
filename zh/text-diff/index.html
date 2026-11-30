@@ -8,7 +8,8 @@
   <link rel="icon" href="/images/favicon.ico" sizes="any">
   <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
-  <meta name="theme-color" content="#08111f">
+  <meta name="theme-color" content="#fafaf6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#151e19" media="(prefers-color-scheme: dark)">
   <title>文本差异比较器与内容对比工具 | UtilCover</title>
   <meta name="description" content="在浏览器本地逐行比较两段文本，高亮新增和删除内容，并可忽略大小写或空白差异，不上传文本。">
   <link rel="canonical" href="https://www.utilcover.com/zh/text-diff/">
@@ -17,6 +18,7 @@
   <link rel="alternate" hreflang="x-default" href="https://www.utilcover.com/text-diff/">
   <link rel="stylesheet" href="/shared/tools.css">
   <link rel="stylesheet" href="/text-diff/text-diff.css">
+  <link rel="stylesheet" href="/shared/workbench.css">
   <meta property="og:title" content="文本差异比较器与内容对比工具 | UtilCover">
   <meta property="og:description" content="在浏览器本地逐行比较文本，查看新增、删除和未改变的内容。">
   <meta property="og:type" content="website">
@@ -65,9 +67,9 @@
   </script>
 </head>
 <body class="tool-directory-page text-diff-page">
-<header class="site-header"><nav class="nav-shell" aria-label="主导航"><div class="brand-cluster"><a class="brand" href="/zh/"><img src="/images/logo.svg" alt="UtilCover" width="178" height="44"></a><span class="nav-trust">仅在本地处理，不会上传</span></div><div class="platform-nav nav-links"><a href="/zh/#popular-tools">工具</a><a href="/zh/#categories">分类</a><a href="/zh/privacy/">隐私</a><a href="/zh/about/">关于</a><button class="search-trigger" type="button" aria-label="搜索工具">⌕ <kbd>Ctrl K</kbd></button><a class="language-link" href="/text-diff/?lang=en">English</a></div></nav></header>
+<header class="site-header"><nav class="nav-shell" aria-label="主导航"><div class="brand-cluster"><a class="brand" href="/zh/"><img src="/images/logo.svg" alt="UtilCover" width="178" height="44"></a><span class="nav-trust">仅在本地处理，不会上传</span></div><div class="platform-nav nav-links"><a href="/zh/#popular-tools">常用工具</a><a href="/zh/#categories">工具目录</a><a href="/zh/privacy/">隐私</a><a href="/zh/about/">关于</a><button class="search-trigger" type="button" aria-label="搜索工具"><svg class="uc-icon" aria-hidden="true" focusable="false"><use href="/shared/icons.svg#search"></use></svg><kbd data-search-shortcut>Ctrl K</kbd></button><a class="language-link" href="/text-diff/?lang=en">English</a></div></nav></header>
 <main class="page-shell">
-  <section class="hero"><h1>文本差异比较器</h1><p>逐行比较两个版本，高亮新增、删除和未改变的内容。</p></section>
+  <section class="hero"><a class="directory-back" href="/zh/#categories">全部工具</a><h1>文本差异比较器</h1><p>逐行比较两个版本，高亮新增、删除和未改变的内容。</p></section>
   <section class="tool-card">
     <p class="local-processing-note">两段文本仅在当前浏览器中处理，本工具不会上传或保存内容。</p>
     <div class="diff-input-grid">

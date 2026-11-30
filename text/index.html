@@ -8,7 +8,8 @@
   <link rel="icon" href="/images/favicon.ico" sizes="any">
   <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
-  <meta name="theme-color" content="#08111f">
+  <meta name="theme-color" content="#fafaf6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#151e19" media="(prefers-color-scheme: dark)">
   <title>Word &amp; Character Counter and Text Cleaner | UtilCover</title>
   <meta name="description" content="Count words and characters, then remove duplicate or blank lines, sort, trim, and convert text case in your browser.">
   <link rel="canonical" href="https://www.utilcover.com/text/">
@@ -16,6 +17,7 @@
   <link rel="alternate" hreflang="zh-CN" href="https://www.utilcover.com/zh/text/">
   <link rel="alternate" hreflang="x-default" href="https://www.utilcover.com/text/">
   <link rel="stylesheet" href="../shared/tools.css">
+  <link rel="stylesheet" href="/shared/workbench.css">
   <meta property="og:title" content="Word &amp; Character Counter and Text Cleaner | UtilCover">
   <meta property="og:description" content="Count words and characters, then remove duplicate or blank lines, sort, trim, and convert text case in your browser.">
   <meta property="og:type" content="website">
@@ -64,9 +66,9 @@
   </script>
 </head>
 <body class="tool-directory-page">
-<header class="site-header"><nav class="nav-shell" aria-label="Primary navigation"><div class="brand-cluster"><a class="brand" href="/"><img src="/images/logo.svg" alt="UtilCover" width="178" height="44"></a><span class="nav-trust">Processed locally — never uploaded</span></div><div class="platform-nav nav-links"><a href="/#popular-tools">Tools</a><a href="/#categories">Categories</a><a href="/privacy/">Privacy</a><a href="/about/">About</a><button class="search-trigger" type="button" aria-label="Search tools">⌕ <kbd>Ctrl K</kbd></button><a class="language-link" href="/zh/text/">中文</a></div></nav></header>
+<header class="site-header"><nav class="nav-shell" aria-label="Primary navigation"><div class="brand-cluster"><a class="brand" href="/"><img src="/images/logo.svg" alt="UtilCover" width="178" height="44"></a><span class="nav-trust">Processed locally — never uploaded</span></div><div class="platform-nav nav-links"><a href="/#popular-tools">Popular tools</a><a href="/#categories">Directory</a><a href="/privacy/">Privacy</a><a href="/about/">About</a><button class="search-trigger" type="button" aria-label="Search tools"><svg class="uc-icon" aria-hidden="true" focusable="false"><use href="/shared/icons.svg#search"></use></svg><kbd data-search-shortcut>Ctrl K</kbd></button><a class="language-link" href="/zh/text/">中文</a></div></nav></header>
 <main class="page-shell">
-  <section class="hero"><h1>Text Counter &amp; Cleaner</h1><p>Count characters, words, Chinese characters, lines and paragraphs, then clean or transform text.</p></section>
+  <section class="hero"><a class="directory-back" href="/#categories">All tools</a><h1>Text Counter &amp; Cleaner</h1><p>Count characters, words, Chinese characters, lines and paragraphs, then clean or transform text.</p></section>
   <section class="tool-card"><p class="local-processing-note">Your text stays in this browser and is never uploaded.</p><div class="field"><label for="textInput">Text</label><textarea id="textInput" placeholder="Paste or type text here"></textarea></div><div class="stat-grid"><div class="stat"><strong data-stat="characters">0</strong><span>Characters</span></div><div class="stat"><strong data-stat="charactersNoSpaces">0</strong><span>No spaces</span></div><div class="stat"><strong data-stat="words">0</strong><span>Words</span></div><div class="stat"><strong data-stat="chineseCharacters">0</strong><span>Chinese characters</span></div><div class="stat"><strong data-stat="lines">0</strong><span>Lines</span></div><div class="stat"><strong data-stat="paragraphs">0</strong><span>Paragraphs</span></div></div><div class="actions"><button data-text-action="trim">Trim lines</button><button data-text-action="blanks" class="secondary">Remove blank lines</button><button data-text-action="dedupe" class="secondary">Remove duplicate lines</button><button data-text-action="sort" class="secondary">Sort lines</button><button data-text-action="upper" class="secondary">UPPERCASE</button><button data-text-action="lower" class="secondary">lowercase</button><button data-text-action="title" class="secondary">Title Case</button><button id="copyText" class="secondary">Copy</button><button id="clearText" class="danger">Clear</button></div><div id="textStatus" class="status" role="status">Ready</div></section>
 <section class="tool-guide" aria-labelledby="text-guide-title">
     <div class="guide-intro"><p>Text workflow guide</p><h2 id="text-guide-title">Count, inspect, and clean pasted text</h2><p>The live counter is useful when a form, database field, social post, or editorial brief has a length limit. It also provides predictable line-based cleanup without uploading the draft. Counts update as you type; cleanup buttons transform the same working text rather than creating a separate result.</p></div>

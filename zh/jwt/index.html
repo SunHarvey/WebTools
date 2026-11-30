@@ -8,7 +8,8 @@
   <link rel="icon" href="/images/favicon.ico" sizes="any">
   <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
-  <meta name="theme-color" content="#08111f">
+  <meta name="theme-color" content="#fafaf6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#151e19" media="(prefers-color-scheme: dark)">
   <title>JWT 解码器与令牌检查工具 | UtilCover</title>
   <meta name="description" content="在浏览器本地解码 JWT Header 和 Payload，检查过期时间等声明，无需上传令牌。">
   <link rel="canonical" href="https://www.utilcover.com/zh/jwt/">
@@ -17,6 +18,7 @@
   <link rel="alternate" hreflang="x-default" href="https://www.utilcover.com/jwt/">
   <link rel="stylesheet" href="/shared/tools.css">
   <link rel="stylesheet" href="/jwt/jwt.css">
+  <link rel="stylesheet" href="/shared/workbench.css">
   <meta property="og:title" content="JWT 解码器与令牌检查工具 | UtilCover">
   <meta property="og:description" content="在浏览器本地解码 JWT 结构并检查常见声明。">
   <meta property="og:type" content="website">
@@ -65,9 +67,9 @@
   </script>
 </head>
 <body class="tool-directory-page jwt-page">
-<header class="site-header"><nav class="nav-shell" aria-label="主导航"><div class="brand-cluster"><a class="brand" href="/zh/"><img src="/images/logo.svg" alt="UtilCover" width="178" height="44"></a><span class="nav-trust">仅在本地处理，不会上传</span></div><div class="platform-nav nav-links"><a href="/zh/#popular-tools">工具</a><a href="/zh/#categories">分类</a><a href="/zh/privacy/">隐私</a><a href="/zh/about/">关于</a><button class="search-trigger" type="button" aria-label="搜索工具">⌕ <kbd>Ctrl K</kbd></button><a class="language-link" href="/jwt/?lang=en">英文</a></div></nav></header>
+<header class="site-header"><nav class="nav-shell" aria-label="主导航"><div class="brand-cluster"><a class="brand" href="/zh/"><img src="/images/logo.svg" alt="UtilCover" width="178" height="44"></a><span class="nav-trust">仅在本地处理，不会上传</span></div><div class="platform-nav nav-links"><a href="/zh/#popular-tools">常用工具</a><a href="/zh/#categories">工具目录</a><a href="/zh/privacy/">隐私</a><a href="/zh/about/">关于</a><button class="search-trigger" type="button" aria-label="搜索工具"><svg class="uc-icon" aria-hidden="true" focusable="false"><use href="/shared/icons.svg#search"></use></svg><kbd data-search-shortcut>Ctrl K</kbd></button><a class="language-link" href="/jwt/?lang=en">英文</a></div></nav></header>
 <main class="page-shell">
-  <section class="hero"><h1>JWT 解码器与令牌检查工具</h1><p>在本地解码 JSON Web Token，检查 Header、Payload 和时间声明。</p></section>
+  <section class="hero"><a class="directory-back" href="/zh/#categories">全部工具</a><h1>JWT 解码器与令牌检查工具</h1><p>在本地解码 JSON Web Token，检查 Header、Payload 和时间声明。</p></section>
   <section class="tool-card">
     <p class="local-processing-note">令牌只在当前浏览器中处理，本工具不会上传或保存输入内容。</p>
     <div class="field"><label for="jwtInput">JWT 输入</label><textarea id="jwtInput" class="jwt-input" spellcheck="false" autocomplete="off" placeholder="粘贴 JWT 或 Bearer Token"></textarea></div>

@@ -77,6 +77,14 @@ test('publishes a static Chinese counterpart for every canonical page', () => {
   }
 });
 
+test('Chinese tool pages do not redirect to their own locale', () => {
+  const { TOOLS } = require('../shared/tools-data.js');
+  for (const { id } of TOOLS) {
+    const file = `zh/${id}/index.html`;
+    assert.doesNotMatch(read(file), /locale-redirect\.js/, file);
+  }
+});
+
 test('Chinese calculator help text is localized', () => {
   const html = read('zh/calculator/index.html');
   assert.doesNotMatch(html, /Keyboard shortcuts:/);

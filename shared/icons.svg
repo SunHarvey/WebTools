@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <symbol id="json" viewBox="0 0 24 24"><path d="M8.5 3.5H7a2 2 0 0 0-2 2V9c0 1.6-.9 3-3 3 2.1 0 3 1.4 3 3v3.5a2 2 0 0 0 2 2h1.5m7-17H17a2 2 0 0 1 2 2V9c0 1.6.9 3 3 3-2.1 0-3 1.4-3 3v3.5a2 2 0 0 1-2 2h-1.5"/></symbol>
+  <symbol id="image" viewBox="0 0 24 24"><rect x="2.5" y="3.5" width="19" height="17" rx="2.3"/><circle cx="8" cy="9" r="1.5"/><path d="m4 19 5-5 3 2 5-6 4 5"/></symbol>
+  <symbol id="qr" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h4m0-3v1m-7 4v2m4-1h3v1"/><path d="M6.5 6.5h.01m10.99 0h.01M6.5 17.5h.01" stroke-width="2.5"/></symbol>
+  <symbol id="timestamp" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6.5V12l4 2.5"/></symbol>
+  <symbol id="uuid" viewBox="0 0 24 24"><path d="m10 3-4 18M18 3l-4 18M4 9h17M3 15h17"/></symbol>
+  <symbol id="password" viewBox="0 0 24 24"><rect x="4.5" y="10.5" width="15" height="11" rx="2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5m-4 5v2"/></symbol>
+  <symbol id="developer" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5m8-10 5 5-5 5m-3-13-2.5 16"/></symbol>
+  <symbol id="design" viewBox="0 0 24 24"><path d="m3 8 9-5 9 5-9 5zm0 4 9 5 9-5m-18 4 9 5 9-5"/></symbol>
+  <symbol id="productivity" viewBox="0 0 24 24"><path d="M3 5h13v3M9.5 5v14M6 19h7m4-7h5m-2.5 0v7"/></symbol>
+  <symbol id="security" viewBox="0 0 24 24"><path d="m12 2 8 3v6c0 4-3.5 8-8 10-4.5-2-8-6-8-10V5z"/><path d="m8.5 11 2.5 2.5 4.5-5"/></symbol>
+  <symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+  <symbol id="arrow-up" viewBox="0 0 24 24"><path d="M5.5 18.5 18 6M6.5 6H18v11.5"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></symbol>
+  <symbol id="menu" viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18"/></symbol>
+</svg>
