@@ -11,7 +11,6 @@
   <symbol id="security" viewBox="0 0 24 24"><path d="m12 2 8 3v6c0 4-3.5 8-8 10-4.5-2-8-6-8-10V5z"/><path d="m8.5 11 2.5 2.5 4.5-5"/></symbol>
   <symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
   <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
-  <symbol id="arrow-up" viewBox="0 0 24 24"><path d="M5.5 18.5 18 6M6.5 6H18v11.5"/></symbol>
   <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></symbol>
   <symbol id="menu" viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18"/></symbol>
 </svg>

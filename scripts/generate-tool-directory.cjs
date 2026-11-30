@@ -42,7 +42,6 @@ function renderTile(tool, language) {
     <div class="tile-top"><span class="tool-icon">${icon(tool.id)}</span><span class="tile-category">${escapeHtml(TOOL_CATEGORIES[tool.category][language])}</span></div>
     <h3>${escapeHtml(tool.name[language])}</h3>
     <p>${escapeHtml(tool.description[language])}</p>
-    <span class="tile-go">${icon('arrow-up')}</span>
   </a>`;
 }
 
@@ -59,7 +58,7 @@ function renderCategories(language) {
   const filters = [['all', zh ? '全部' : 'All tools'], ...options.map(([id, names]) => [id, names[language]])];
   const groups = options.map(([category, labels]) => {
     const tools = TOOLS.filter(tool => tool.category === category);
-    const links = tools.map(tool => `<a href="${route(tool, language)}">${escapeHtml(tool.name[language])}${icon('arrow-up')}</a>`).join('\n');
+    const links = tools.map(tool => `<a href="${route(tool, language)}">${escapeHtml(tool.name[language])}</a>`).join('\n');
     return `<section class="category-card" data-tool-category="${category}"><h3>${icon(category)}${escapeHtml(labels[language])}<span>${tools.length}</span></h3><div class="category-links">${links}</div></section>`;
   });
   return `<section id="categories"><div class="section-heading"><h2>${zh ? '全部工具' : 'Tool directory'}</h2></div>

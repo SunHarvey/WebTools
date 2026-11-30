@@ -95,8 +95,6 @@ html[lang^="zh"] .catalog-hero h1 em { font-family: "Songti SC", STSong, "Noto S
 .tool-tile[data-tool="uuid"] .tool-icon { color: #813d54; background: #fbe0e8; }
 .tool-tile[data-tool="password"] .tool-icon { color: #78552c; background: #f6e7cd; }
 .tile-category { color: var(--subtle); text-transform: uppercase; font-size: .64rem; font-weight: 550; letter-spacing: .07em; }
-.tile-go { position: absolute; top: 19px; right: 18px; color: var(--subtle); }
-.tile-go .uc-icon { width: 16px; height: 16px; }
 .home-directory .tool-tile h3 { margin: 0 0 5px; font-size: clamp(1.1rem, 1.35vw, 1.28rem); font-weight: 640; letter-spacing: -.034em; line-height: 1.28; }
 .home-directory .tool-tile p { margin: 0; font-size: .88rem; color: var(--subtle); line-height: 1.52; }
 .home-directory .saved-tool-list { margin-top: 14px; }
@@ -115,9 +113,8 @@ html[lang^="zh"] .catalog-hero h1 em { font-family: "Songti SC", STSong, "Noto S
 .category-card h3 .uc-icon { width: 18px; color: var(--accent-ink); }
 .category-card h3 span { font-size: .74rem; color: var(--subtle); font-weight: normal; }
 .home-directory .category-links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px 15px; }
-.home-directory .category-links a { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 8px 4px; color: var(--subtle); line-height: 1.45; border: 0; background: none; font-size: .86rem; }
+.home-directory .category-links a { display: flex; align-items: center; padding: 8px 4px; color: var(--subtle); line-height: 1.45; border: 0; background: none; font-size: .86rem; }
 .home-directory .category-links a:hover { color: var(--accent-ink); text-decoration: underline; }
-.category-links .uc-icon { width: 13px; height: 13px; opacity: .75; }
 .catalog-filters[hidden], .home-directory .category-card[hidden] { display: none; }
 @media (max-width: 950px) {
   .home-directory .page-shell { width: calc(100% - 44px); }
@@ -141,11 +138,10 @@ html[lang^="zh"] .catalog-hero h1 em { font-family: "Songti SC", STSong, "Noto S
 }
 @media (max-width: 530px) {
   .home-directory .tool-grid { grid-template-columns: 1fr; }
-  .home-directory .tool-tile { min-height: 88px; padding: 17px 33px 16px 73px; display: flex; flex-direction: column; justify-content: center; }
+  .home-directory .tool-tile { min-height: 88px; padding: 17px 16px 16px 73px; display: flex; flex-direction: column; justify-content: center; }
   .tile-top { margin: 0; }
   .tile-category { display: none; }
   .tool-tile .tool-icon { position: absolute; top: 50%; left: 16px; transform: translateY(-50%); }
-  .tile-go { top: 17px; right: 12px; }
   .home-directory .tool-tile p { font-size: .82rem; }
   .home-directory .tool-tile h3 { margin-bottom: 3px; }
   .home-directory .category-grid { padding-inline: 15px; }
