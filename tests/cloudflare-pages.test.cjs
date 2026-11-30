@@ -42,7 +42,7 @@ test('publishes a complete UtilCover icon and installable brand set on every pag
   const manifest = JSON.parse(read('site.webmanifest'));
   assert.equal(manifest.short_name, 'UtilCover');
   assert.equal(manifest.start_url, '/');
-  assert.equal(manifest.theme_color, '#fafaf6');
+  assert.equal(manifest.theme_color, '#faf9f6');
   assert.ok(manifest.icons.some(icon => icon.sizes === '512x512' && icon.purpose === 'maskable'));
 
   for (const file of fs.readdirSync(root, { recursive: true }).filter(name => name.endsWith('.html'))) {

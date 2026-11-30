@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title desc">
   <title id="title">UtilCover</title>
-  <desc id="desc">A lime U on stacked forest-green and mint squares.</desc>
-  <g><rect x="9.5" y="2" width="52.5" height="52.5" rx="12.25" fill="#bcdb8b" stroke="#416a47" stroke-width="1.5"/>
-    <rect x="2" y="8.5" width="53.5" height="53.5" rx="12.25" fill="#164b37" stroke="#103d2c" stroke-width="1.5"/>
-    <path d="M5.5 24v-3.25c0-4.8 3.75-8.75 8.75-8.75h27" fill="none" stroke="#95b49e" stroke-opacity=".52" stroke-width="1.15" stroke-linecap="round"/>
-    <path d="M17 23v15c0 7.75 4.45 12 11.75 12S40.5 45.75 40.5 38V23" fill="none" stroke="#d8f774" stroke-width="8.2" stroke-linecap="round"/></g>
+  <desc id="desc">An ivory U on stacked cobalt and periwinkle squares.</desc>
+  <g><rect x="9.5" y="2" width="52.5" height="52.5" rx="12.25" fill="#bbccff" stroke="#607ac4" stroke-width="1.5"/>
+    <rect x="2" y="8.5" width="53.5" height="53.5" rx="12.25" fill="#244de4" stroke="#1d3fbc" stroke-width="1.5"/>
+    <path d="M5.5 24v-3.25c0-4.8 3.75-8.75 8.75-8.75h27" fill="none" stroke="#a9bdff" stroke-opacity=".52" stroke-width="1.15" stroke-linecap="round"/>
+    <path d="M17 23v15c0 7.75 4.45 12 11.75 12S40.5 45.75 40.5 38V23" fill="none" stroke="#faf9f6" stroke-width="8.2" stroke-linecap="round"/></g>
 </svg>
